@@ -17,14 +17,14 @@ const Index = () => {
       
       <Navbar />
       
-      <main>
+      <main id="main">
         <HeroBanner />
         <TrustBadges />
         
         <ProductGrid 
           title="Best Sellers"
           subtitle="Customer Favorites"
-          description="Our most-loved products, trusted by thousands of happy customers"
+          description="Our most-loved products"
           filter="bestsellers"
           limit={4}
         />
@@ -42,9 +42,9 @@ const Index = () => {
         <BrandShowcase />
         
         <ProductGrid 
-          title="Flash Sale"
+          title="On Sale"
           subtitle="Limited Time"
-          description="Premium skincare at unbeatable prices. Don't miss out!"
+          description="Premium skincare at reduced prices while stocks last."
           filter="sale"
           limit={4}
         />

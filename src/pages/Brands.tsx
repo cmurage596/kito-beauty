@@ -15,7 +15,7 @@ export default function Brands() {
 
       <Navbar />
 
-      <main className="min-h-screen">
+      <main id="main" className="min-h-screen">
         {/* Hero */}
         <section className="bg-secondary py-16 md:py-24">
           <div className="container-wide text-center">

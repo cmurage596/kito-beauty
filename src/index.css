@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -22,7 +20,7 @@
     --secondary-foreground: 200 15% 15%;
 
     --muted: 30 15% 94%;
-    --muted-foreground: 200 10% 45%;
+    --muted-foreground: 200 10% 40%;
 
     --accent: 15 45% 92%;
     --accent-foreground: 200 15% 15%;
@@ -42,6 +40,7 @@
     --teal-dark: 173 50% 25%;
     --rose: 350 45% 65%;
     --rose-light: 350 40% 95%;
+    --rose-dark: 350 50% 40%;
     --gold: 40 60% 55%;
     --gold-light: 40 50% 92%;
     --cream: 30 20% 97%;

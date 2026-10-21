@@ -1,48 +1,66 @@
 import { useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
-import { Star, ShoppingBag, Heart, Truck, Shield, RefreshCw, ChevronRight, Minus, Plus } from 'lucide-react';
-import { useState } from 'react';
+import { ShoppingBag, Truck, Shield, RefreshCw, ChevronRight, Minus, Plus } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { Button } from '@/components/ui/button';
-import { products } from '@/data/products';
+import { products, categories, skinConcerns, brandSlug } from '@/data/products';
 import { useCart } from '@/context/CartContext';
+import { formatNaira } from '@/lib/money';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { ProductGrid } from '@/components/home/ProductGrid';
 
+const tabs = ['description', 'ingredients', 'usage'] as const;
+type Tab = typeof tabs[number];
+
 export default function ProductDetail() {
   const { id } = useParams();
   const [quantity, setQuantity] = useState(1);
-  const [activeTab, setActiveTab] = useState<'description' | 'ingredients' | 'usage' | 'reviews'>('description');
+  const [activeTab, setActiveTab] = useState<Tab>('description');
   const { addToCart } = useCart();
 
   const product = products.find(p => p.id === id);
 
+  // Reset per-product state when navigating between products (e.g. from 'You May Also Like').
+  useEffect(() => {
+    setQuantity(1);
+    setActiveTab('description');
+  }, [id]);
+
   if (!product) {
     return (
       <>
+        <Helmet>
+          <title>Product Not Found | Annmed Surgicare Supplies</title>
+          <meta name="robots" content="noindex" />
+        </Helmet>
         <Navbar />
-        <div className="min-h-screen flex items-center justify-center">
+        <main id="main" className="min-h-screen flex items-center justify-center px-4">
           <div className="text-center">
             <h1 className="heading-lg mb-4">Product Not Found</h1>
-            <Link to="/shop">
-              <Button>Back to Shop</Button>
-            </Link>
+            <p className="text-muted-foreground mb-6">This product may have been removed or the link is incorrect.</p>
+            <Button asChild>
+              <Link to="/shop">Back to Shop</Link>
+            </Button>
           </div>
-        </div>
+        </main>
         <Footer />
       </>
     );
   }
 
   const handleAddToCart = () => {
-    for (let i = 0; i < quantity; i++) {
-      addToCart(product);
-    }
+    addToCart(product, quantity);
     toast.success(`${quantity} × ${product.name} added to cart`);
   };
+
+  const categoryName = categories.find(c => c.id === product.category)?.name ?? product.category;
+  const discount = product.originalPrice
+    ? Math.round((1 - product.price / product.originalPrice) * 100)
+    : 0;
 
   const relatedProducts = products
     .filter(p => p.id !== product.id && (p.brand === product.brand || p.category === product.category))
@@ -51,26 +69,33 @@ export default function ProductDetail() {
   return (
     <>
       <Helmet>
-        <title>{product.name} by {product.brand} | Annmed Surgicare Supplies</title>
+        <title>{`${product.name} by ${product.brand} | Annmed Surgicare Supplies`}</title>
         <meta name="description" content={product.description} />
+        <meta property="og:title" content={`${product.name} by ${product.brand}`} />
+        <meta property="og:description" content={product.description} />
+        <meta property="og:image" content={product.image} />
       </Helmet>
 
       <Navbar />
 
-      <main className="min-h-screen bg-background">
+      <main id="main" className="min-h-screen bg-background">
         {/* Breadcrumb */}
         <div className="bg-secondary py-4">
           <div className="container-wide">
-            <nav className="flex items-center gap-2 text-sm text-muted-foreground">
-              <Link to="/" className="hover:text-foreground transition-colors">Home</Link>
-              <ChevronRight className="w-4 h-4" />
-              <Link to="/shop" className="hover:text-foreground transition-colors">Shop</Link>
-              <ChevronRight className="w-4 h-4" />
-              <Link to={`/shop?category=${product.category}`} className="hover:text-foreground transition-colors capitalize">
-                {product.category}
-              </Link>
-              <ChevronRight className="w-4 h-4" />
-              <span className="text-foreground">{product.name}</span>
+            <nav aria-label="Breadcrumb">
+              <ol className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+                <li><Link to="/" className="hover:text-foreground transition-colors">Home</Link></li>
+                <li aria-hidden="true"><ChevronRight className="w-4 h-4" /></li>
+                <li><Link to="/shop" className="hover:text-foreground transition-colors">Shop</Link></li>
+                <li aria-hidden="true"><ChevronRight className="w-4 h-4" /></li>
+                <li>
+                  <Link to={`/shop?category=${product.category}`} className="hover:text-foreground transition-colors">
+                    {categoryName}
+                  </Link>
+                </li>
+                <li aria-hidden="true"><ChevronRight className="w-4 h-4" /></li>
+                <li className="text-foreground" aria-current="page">{product.name}</li>
+              </ol>
             </nav>
           </div>
         </div>
@@ -87,12 +112,15 @@ export default function ProductDetail() {
               >
                 <div className="aspect-square rounded-2xl overflow-hidden bg-muted shadow-lg">
                   <img
-                    src={product.image}
+                    src={product.image.replace('w=400&h=400', 'w=800&h=800')}
                     alt={product.name}
+                    width={800}
+                    height={800}
+                    fetchPriority="high"
                     className="w-full h-full object-cover"
                   />
                 </div>
-                
+
                 {/* Badges */}
                 <div className="absolute top-4 left-4 flex flex-col gap-2">
                   {product.isNew && (
@@ -105,9 +133,9 @@ export default function ProductDetail() {
                       Best Seller
                     </span>
                   )}
-                  {product.isOnSale && (
-                    <span className="px-3 py-1.5 bg-rose text-primary-foreground text-sm font-medium rounded-full">
-                      {Math.round((1 - product.price / (product.originalPrice || product.price)) * 100)}% Off
+                  {product.isOnSale && discount > 0 && (
+                    <span className="px-3 py-1.5 bg-rose-dark text-primary-foreground text-sm font-medium rounded-full">
+                      {discount}% Off
                     </span>
                   )}
                 </div>
@@ -120,42 +148,23 @@ export default function ProductDetail() {
                 transition={{ delay: 0.1 }}
               >
                 <Link
-                  to={`/shop?brand=${product.brand.toLowerCase().replace(/\s+/g, '-')}`}
+                  to={`/shop?brand=${brandSlug(product.brand)}`}
                   className="text-sm font-medium text-primary uppercase tracking-wider hover:underline"
                 >
                   {product.brand}
                 </Link>
-                
-                <h1 className="heading-md mt-2 mb-4">{product.name}</h1>
-                
-                {/* Rating */}
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="flex">
-                    {[...Array(5)].map((_, i) => (
-                      <Star
-                        key={i}
-                        className={cn(
-                          "w-5 h-5",
-                          i < Math.floor(product.rating)
-                            ? "fill-gold text-gold"
-                            : "fill-muted text-muted"
-                        )}
-                      />
-                    ))}
-                  </div>
-                  <span className="text-sm text-muted-foreground">
-                    {product.rating} ({product.reviewCount.toLocaleString()} reviews)
-                  </span>
-                </div>
+
+                <h1 className="heading-md mt-2 mb-6">{product.name}</h1>
 
                 {/* Price */}
                 <div className="flex items-baseline gap-3 mb-6">
                   <span className="font-display text-3xl font-semibold text-foreground">
-                    ₦{(product.price * 1000).toLocaleString()}
+                    {formatNaira(product.price)}
                   </span>
                   {product.originalPrice && (
                     <span className="text-xl text-muted-foreground line-through">
-                      ₦{(product.originalPrice * 1000).toLocaleString()}
+                      <span className="sr-only">Was </span>
+                      {formatNaira(product.originalPrice)}
                     </span>
                   )}
                 </div>
@@ -166,60 +175,64 @@ export default function ProductDetail() {
                 </p>
 
                 {/* Quantity & Add to Cart */}
-                <div className="flex flex-wrap items-center gap-4 mb-8">
-                  <div className="flex items-center border rounded-lg">
-                    <button
-                      onClick={() => setQuantity(q => Math.max(1, q - 1))}
-                      className="p-3 hover:bg-muted transition-colors"
-                    >
-                      <Minus className="w-4 h-4" />
-                    </button>
-                    <span className="w-12 text-center font-medium">{quantity}</span>
-                    <button
-                      onClick={() => setQuantity(q => q + 1)}
-                      className="p-3 hover:bg-muted transition-colors"
-                    >
-                      <Plus className="w-4 h-4" />
-                    </button>
+                {product.inStock ? (
+                  <div className="flex flex-wrap items-center gap-4 mb-8">
+                    <div className="flex items-center border rounded-lg" role="group" aria-label="Quantity">
+                      <button
+                        type="button"
+                        onClick={() => setQuantity(q => Math.max(1, q - 1))}
+                        className="p-3 hover:bg-muted transition-colors rounded-l-lg"
+                        aria-label="Decrease quantity"
+                      >
+                        <Minus className="w-4 h-4" aria-hidden="true" />
+                      </button>
+                      <span className="w-12 text-center font-medium" aria-live="polite">{quantity}</span>
+                      <button
+                        type="button"
+                        onClick={() => setQuantity(q => Math.min(99, q + 1))}
+                        className="p-3 hover:bg-muted transition-colors rounded-r-lg"
+                        aria-label="Increase quantity"
+                      >
+                        <Plus className="w-4 h-4" aria-hidden="true" />
+                      </button>
+                    </div>
+
+                    <Button variant="hero" size="xl" onClick={handleAddToCart} className="flex-1 sm:flex-none">
+                      <ShoppingBag className="w-5 h-5" aria-hidden="true" />
+                      Add to Cart
+                    </Button>
                   </div>
-                  
-                  <Button variant="hero" size="xl" onClick={handleAddToCart} className="flex-1 sm:flex-none">
-                    <ShoppingBag className="w-5 h-5 mr-2" />
-                    Add to Cart
-                  </Button>
-                  
-                  <Button variant="outline" size="xl">
-                    <Heart className="w-5 h-5" />
-                  </Button>
-                </div>
+                ) : (
+                  <p className="mb-8 font-medium text-destructive">Out of stock</p>
+                )}
 
                 {/* Trust Badges */}
                 <div className="grid grid-cols-3 gap-4 p-4 bg-teal-light rounded-xl mb-8">
                   <div className="text-center">
-                    <Shield className="w-6 h-6 mx-auto mb-2 text-primary" />
+                    <Shield className="w-6 h-6 mx-auto mb-2 text-primary" aria-hidden="true" />
                     <p className="text-xs font-medium">100% Authentic</p>
                   </div>
                   <div className="text-center">
-                    <Truck className="w-6 h-6 mx-auto mb-2 text-primary" />
+                    <Truck className="w-6 h-6 mx-auto mb-2 text-primary" aria-hidden="true" />
                     <p className="text-xs font-medium">Fast Delivery</p>
                   </div>
                   <div className="text-center">
-                    <RefreshCw className="w-6 h-6 mx-auto mb-2 text-primary" />
+                    <RefreshCw className="w-6 h-6 mx-auto mb-2 text-primary" aria-hidden="true" />
                     <p className="text-xs font-medium">Easy Returns</p>
                   </div>
                 </div>
 
                 {/* Skin Concerns */}
                 <div className="mb-8">
-                  <h3 className="font-medium mb-3">Good for:</h3>
+                  <h2 className="font-medium font-body text-base mb-3">Good for:</h2>
                   <div className="flex flex-wrap gap-2">
                     {product.skinConcern.map(concern => (
                       <Link
                         key={concern}
                         to={`/shop?concern=${concern}`}
-                        className="px-3 py-1.5 bg-muted rounded-full text-sm hover:bg-accent transition-colors capitalize"
+                        className="px-3 py-1.5 bg-muted rounded-full text-sm hover:bg-accent transition-colors"
                       >
-                        {concern}
+                        {skinConcerns.find(c => c.id === concern)?.name ?? concern}
                       </Link>
                     ))}
                   </div>
@@ -229,10 +242,15 @@ export default function ProductDetail() {
 
             {/* Tabs */}
             <div className="mt-16">
-              <div className="flex border-b overflow-x-auto">
-                {(['description', 'ingredients', 'usage', 'reviews'] as const).map(tab => (
+              <div className="flex border-b overflow-x-auto" role="tablist" aria-label="Product information">
+                {tabs.map(tab => (
                   <button
                     key={tab}
+                    type="button"
+                    role="tab"
+                    id={`tab-${tab}`}
+                    aria-selected={activeTab === tab}
+                    aria-controls={`panel-${tab}`}
                     onClick={() => setActiveTab(tab)}
                     className={cn(
                       "px-6 py-4 font-medium text-sm whitespace-nowrap border-b-2 transition-colors",
@@ -245,56 +263,20 @@ export default function ProductDetail() {
                   </button>
                 ))}
               </div>
-              
-              <div className="py-8">
+
+              <div className="py-8" role="tabpanel" id={`panel-${activeTab}`} aria-labelledby={`tab-${activeTab}`}>
                 {activeTab === 'description' && (
-                  <div className="prose max-w-none">
-                    <p className="body-md text-muted-foreground">{product.description}</p>
-                    <p className="body-md text-muted-foreground mt-4">
-                      This product is formulated to provide effective results while being gentle on the skin. 
-                      Suitable for daily use as part of your skincare routine.
-                    </p>
-                  </div>
+                  <p className="body-md text-muted-foreground">{product.description}</p>
                 )}
                 {activeTab === 'ingredients' && (
-                  <div className="prose max-w-none">
-                    <p className="body-md text-muted-foreground">
-                      {product.ingredients || 'Full ingredient list available on product packaging.'}
-                    </p>
-                  </div>
+                  <p className="body-md text-muted-foreground">
+                    {product.ingredients || 'Full ingredient list available on product packaging.'}
+                  </p>
                 )}
                 {activeTab === 'usage' && (
-                  <div className="prose max-w-none">
-                    <p className="body-md text-muted-foreground">
-                      {product.usage || 'Please refer to product packaging for usage instructions.'}
-                    </p>
-                  </div>
-                )}
-                {activeTab === 'reviews' && (
-                  <div>
-                    <div className="flex items-center gap-4 mb-8">
-                      <div className="text-center">
-                        <p className="font-display text-4xl font-semibold">{product.rating}</p>
-                        <div className="flex justify-center mt-1">
-                          {[...Array(5)].map((_, i) => (
-                            <Star
-                              key={i}
-                              className={cn(
-                                "w-4 h-4",
-                                i < Math.floor(product.rating)
-                                  ? "fill-gold text-gold"
-                                  : "fill-muted text-muted"
-                              )}
-                            />
-                          ))}
-                        </div>
-                        <p className="text-sm text-muted-foreground mt-1">
-                          {product.reviewCount.toLocaleString()} reviews
-                        </p>
-                      </div>
-                    </div>
-                    <p className="text-muted-foreground">Customer reviews will be displayed here.</p>
-                  </div>
+                  <p className="body-md text-muted-foreground">
+                    {product.usage || 'Please refer to product packaging for usage instructions.'}
+                  </p>
                 )}
               </div>
             </div>
@@ -307,6 +289,7 @@ export default function ProductDetail() {
             <ProductGrid
               title="You May Also Like"
               subtitle="Related Products"
+              products={relatedProducts}
               limit={4}
               showViewAll={false}
             />

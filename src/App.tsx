@@ -1,32 +1,43 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
+import { MotionConfig } from "framer-motion";
+import { Toaster } from "@/components/ui/sonner";
 import { CartProvider } from "@/context/CartContext";
+import { ScrollToTop } from "@/components/layout/ScrollToTop";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 import Index from "./pages/Index";
-import Shop from "./pages/Shop";
-import ProductDetail from "./pages/ProductDetail";
-import About from "./pages/About";
-import Delivery from "./pages/Delivery";
-import Contact from "./pages/Contact";
-import FAQs from "./pages/FAQs";
-import Policies from "./pages/Policies";
-import Brands from "./pages/Brands";
-import Cart from "./pages/Cart";
-import NotFound from "./pages/NotFound";
 
-const queryClient = new QueryClient();
+// The home page ships in the main bundle; other pages load on demand.
+const Shop = lazy(() => import("./pages/Shop"));
+const ProductDetail = lazy(() => import("./pages/ProductDetail"));
+const About = lazy(() => import("./pages/About"));
+const Delivery = lazy(() => import("./pages/Delivery"));
+const Contact = lazy(() => import("./pages/Contact"));
+const FAQs = lazy(() => import("./pages/FAQs"));
+const Policies = lazy(() => import("./pages/Policies"));
+const Brands = lazy(() => import("./pages/Brands"));
+const Cart = lazy(() => import("./pages/Cart"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+
+function PageFallback() {
+  return (
+    <div className="min-h-screen flex items-center justify-center" role="status" aria-live="polite">
+      <span className="sr-only">Loading…</span>
+      <div className="w-8 h-8 rounded-full border-2 border-primary border-t-transparent animate-spin" aria-hidden="true" />
+    </div>
+  );
+}
 
 const App = () => (
+  <ErrorBoundary>
   <HelmetProvider>
-    <QueryClientProvider client={queryClient}>
+    <MotionConfig reducedMotion="user">
       <CartProvider>
-        <TooltipProvider>
-          <Toaster />
-          <Sonner />
-          <BrowserRouter>
+        <Toaster />
+        <BrowserRouter>
+          <ScrollToTop />
+          <Suspense fallback={<PageFallback />}>
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/shop" element={<Shop />} />
@@ -40,11 +51,12 @@ const App = () => (
               <Route path="/cart" element={<Cart />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
-          </BrowserRouter>
-        </TooltipProvider>
+          </Suspense>
+        </BrowserRouter>
       </CartProvider>
-    </QueryClientProvider>
+    </MotionConfig>
   </HelmetProvider>
+  </ErrorBoundary>
 );
 
 export default App;

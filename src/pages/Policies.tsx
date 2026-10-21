@@ -1,13 +1,9 @@
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
-import { useLocation } from 'react-router-dom';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 
 export default function Policies() {
-  const location = useLocation();
-  const hash = location.hash.replace('#', '');
-
   return (
     <>
       <Helmet>
@@ -17,7 +13,7 @@ export default function Policies() {
 
       <Navbar />
 
-      <main className="min-h-screen">
+      <main id="main" className="min-h-screen">
         {/* Hero */}
         <section className="bg-secondary py-16 md:py-24">
           <div className="container-wide text-center">
@@ -44,10 +40,10 @@ export default function Policies() {
             {/* Privacy Policy */}
             <motion.div
               id="privacy"
-              initial={{ opacity: 0, y: 20 }}
+                            initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="mb-16"
+              className="scroll-mt-24 mb-16"
             >
               <h2 className="heading-lg mb-6">Privacy Policy</h2>
               <div className="prose max-w-none text-muted-foreground space-y-4">
@@ -78,10 +74,10 @@ export default function Policies() {
             {/* Terms of Service */}
             <motion.div
               id="terms"
-              initial={{ opacity: 0, y: 20 }}
+                            initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="mb-16"
+              className="scroll-mt-24 mb-16"
             >
               <h2 className="heading-lg mb-6">Terms of Service</h2>
               <div className="prose max-w-none text-muted-foreground space-y-4">
@@ -90,8 +86,9 @@ export default function Policies() {
                 </p>
                 <h3 className="text-lg font-semibold text-foreground mt-6">Ordering</h3>
                 <p>
-                  When you place an order, you're making an offer to purchase. We'll confirm acceptance by 
-                  sending an order confirmation email. Prices are subject to change without notice.
+                  When you send us an order on WhatsApp, you're making an offer to purchase. We'll confirm
+                  acceptance, availability, the delivery fee and payment details with you on WhatsApp.
+                  Prices are subject to change without notice.
                 </p>
                 <h3 className="text-lg font-semibold text-foreground mt-6">Product Authenticity</h3>
                 <p>
@@ -109,6 +106,7 @@ export default function Policies() {
             {/* Returns Policy */}
             <motion.div
               id="returns"
+              className="scroll-mt-24"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}

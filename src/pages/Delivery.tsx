@@ -3,46 +3,9 @@ import { motion } from 'framer-motion';
 import { MapPin, Clock, Truck, CheckCircle } from 'lucide-react';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
-import { pickupLocations } from '@/data/products';
+import { pickupLocations, deliveryZones } from '@/data/products';
+import { formatNaira } from '@/lib/money';
 
-const deliveryZones = [
-  {
-    zone: "Lagos Island & Victoria Island",
-    days: "1-2 business days",
-    cost: "₦1,500",
-    freeAbove: "₦15,000",
-  },
-  {
-    zone: "Lagos Mainland (Ikeja, Surulere, Yaba)",
-    days: "2-3 business days",
-    cost: "₦2,000",
-    freeAbove: "₦20,000",
-  },
-  {
-    zone: "Lagos Extended (Lekki, Ajah, Ikorodu)",
-    days: "2-3 business days",
-    cost: "₦2,500",
-    freeAbove: "₦25,000",
-  },
-  {
-    zone: "Abuja",
-    days: "3-4 business days",
-    cost: "₦3,500",
-    freeAbove: "₦30,000",
-  },
-  {
-    zone: "Port Harcourt, Ibadan, Benin",
-    days: "4-5 business days",
-    cost: "₦4,000",
-    freeAbove: "₦35,000",
-  },
-  {
-    zone: "Other Major Cities",
-    days: "5-7 business days",
-    cost: "₦5,000",
-    freeAbove: "₦40,000",
-  },
-];
 
 export default function Delivery() {
   return (
@@ -54,7 +17,7 @@ export default function Delivery() {
 
       <Navbar />
 
-      <main className="min-h-screen">
+      <main id="main" className="min-h-screen">
         {/* Hero */}
         <section className="bg-secondary py-16 md:py-24">
           <div className="container-wide text-center">
@@ -99,17 +62,17 @@ export default function Delivery() {
                   <h3 className="font-display font-semibold text-lg mb-4">{zone.zone}</h3>
                   <div className="space-y-3">
                     <div className="flex items-center gap-3">
-                      <Clock className="w-5 h-5 text-primary" />
+                      <Clock className="w-5 h-5 text-primary" aria-hidden="true" />
                       <span className="text-sm">{zone.days}</span>
                     </div>
                     <div className="flex items-center gap-3">
-                      <Truck className="w-5 h-5 text-primary" />
-                      <span className="text-sm">Standard: {zone.cost}</span>
+                      <Truck className="w-5 h-5 text-primary" aria-hidden="true" />
+                      <span className="text-sm">Standard: {formatNaira(zone.cost)}</span>
                     </div>
                     <div className="flex items-center gap-3">
-                      <CheckCircle className="w-5 h-5 text-primary" />
+                      <CheckCircle className="w-5 h-5 text-primary" aria-hidden="true" />
                       <span className="text-sm text-primary font-medium">
-                        Free above {zone.freeAbove}
+                        Free above {formatNaira(zone.freeAbove)}
                       </span>
                     </div>
                   </div>
@@ -141,7 +104,7 @@ export default function Delivery() {
                 >
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                      <MapPin className="w-6 h-6 text-primary" />
+                      <MapPin className="w-6 h-6 text-primary" aria-hidden="true" />
                     </div>
                     <div>
                       <h3 className="font-display font-semibold mb-1">{location.name}</h3>
@@ -167,10 +130,10 @@ export default function Delivery() {
 
             <div className="space-y-8">
               {[
-                { step: 1, title: "Shop & Checkout", desc: "Browse our collection, add items to your cart, and proceed to checkout." },
-                { step: 2, title: "Choose Pickup Location", desc: "Select your preferred pickup point from our network of locations." },
-                { step: 3, title: "Receive Notification", desc: "We'll notify you via SMS and email when your order is ready for pickup." },
-                { step: 4, title: "Collect Your Order", desc: "Visit the pickup location with your order confirmation to collect your items." },
+                { step: 1, title: "Add to Cart", desc: "Browse our collection and add the products you want to your cart." },
+                { step: 2, title: "Order on WhatsApp", desc: "Choose your pickup point and tap \"Order on WhatsApp\". Your order is filled in for you; just send the message." },
+                { step: 3, title: "Confirm & Pay", desc: "We confirm availability, the delivery fee and payment details with you on WhatsApp." },
+                { step: 4, title: "Collect Your Order", desc: "We message you when your order is ready. Visit the pickup location to collect your items." },
               ].map((item, index) => (
                 <motion.div
                   key={item.step}

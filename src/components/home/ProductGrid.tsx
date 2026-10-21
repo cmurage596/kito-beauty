@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { products } from '@/data/products';
+import { products as allProducts, Product } from '@/data/products';
 import { ProductCard } from '@/components/products/ProductCard';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
@@ -12,6 +12,8 @@ interface ProductGridProps {
   filter?: 'bestsellers' | 'new' | 'sale';
   limit?: number;
   showViewAll?: boolean;
+  /** Explicit list to show instead of filtering the whole catalogue. */
+  products?: Product[];
 }
 
 export function ProductGrid({ 
@@ -20,16 +22,17 @@ export function ProductGrid({
   description, 
   filter, 
   limit = 8,
-  showViewAll = true 
+  showViewAll = true,
+  products,
 }: ProductGridProps) {
-  let filteredProducts = products;
+  let filteredProducts = products ?? allProducts;
   
   if (filter === 'bestsellers') {
-    filteredProducts = products.filter(p => p.isBestSeller);
+    filteredProducts = filteredProducts.filter(p => p.isBestSeller);
   } else if (filter === 'new') {
-    filteredProducts = products.filter(p => p.isNew);
+    filteredProducts = filteredProducts.filter(p => p.isNew);
   } else if (filter === 'sale') {
-    filteredProducts = products.filter(p => p.isOnSale);
+    filteredProducts = filteredProducts.filter(p => p.isOnSale);
   }
 
   const displayProducts = filteredProducts.slice(0, limit);
@@ -77,12 +80,12 @@ export function ProductGrid({
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
             >
-              <Link to={`/shop${filter ? `?filter=${filter}` : ''}`}>
-                <Button variant="outline" className="group">
+              <Button asChild variant="outline" className="group">
+                <Link to={`/shop${filter ? `?filter=${filter}` : ''}`}>
                   View All
-                  <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                </Button>
-              </Link>
+                  <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                </Link>
+              </Button>
             </motion.div>
           )}
         </div>

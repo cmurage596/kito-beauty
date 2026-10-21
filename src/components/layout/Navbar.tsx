@@ -1,15 +1,16 @@
 import { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, ShoppingBag, Menu, X, ChevronDown, User } from 'lucide-react';
+import { Search, ShoppingBag, Menu, X, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { useCart } from '@/context/CartContext';
 import { cn } from '@/lib/utils';
 
 const navigation = [
   { name: 'Home', href: '/' },
-  { 
-    name: 'Shop', 
+  {
+    name: 'Shop',
     href: '/shop',
     submenu: [
       { name: 'All Products', href: '/shop' },
@@ -24,45 +25,74 @@ const navigation = [
   { name: 'Contact', href: '/contact' },
 ];
 
+const popularSearches = ['CeraVe', 'Vitamin C', 'Sunscreen', 'Niacinamide', 'Moisturizer'];
+
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSubmenu, setActiveSubmenu] = useState<string | null>(null);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [query, setQuery] = useState('');
   const location = useLocation();
+  const navigate = useNavigate();
   const { totalItems } = useCart();
+
+  const runSearch = (term: string) => {
+    const q = term.trim();
+    setIsSearchOpen(false);
+    setIsOpen(false);
+    navigate(q ? `/shop?search=${encodeURIComponent(q)}` : '/shop');
+  };
 
   return (
     <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[70] focus:px-4 focus:py-2 focus:bg-background focus:text-foreground focus:rounded-md focus:shadow-lg"
+      >
+        Skip to content
+      </a>
+
       {/* Top announcement bar */}
-      <div className="bg-primary text-primary-foreground py-2 text-center text-sm font-medium">
-        <p>Free delivery on orders over ₦15,000 • Authentic products guaranteed</p>
+      <div className="bg-primary text-primary-foreground py-2 px-4 text-center text-sm font-medium">
+        <p>
+          <Link to="/delivery" className="hover:underline">Free delivery on qualifying orders</Link>
+          {' '}• Authentic products guaranteed
+        </p>
       </div>
-      
+
       <header className="sticky top-0 z-50 glass border-b">
-        <nav className="container-wide">
+        <nav className="container-wide" aria-label="Main">
           <div className="flex items-center justify-between h-16 md:h-20">
             {/* Logo */}
-            <Link to="/" className="flex items-center space-x-2">
-              <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
+            <Link to="/" className="flex items-center space-x-2" aria-label="Annmed Surgicare Supplies, home">
+              <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center" aria-hidden="true">
                 <span className="text-primary-foreground font-display font-bold text-lg">A</span>
               </div>
-              <div className="hidden sm:block">
+              <div className="hidden sm:block" aria-hidden="true">
                 <span className="font-display text-xl font-semibold text-foreground">Annmed</span>
                 <span className="block text-xs text-muted-foreground -mt-1">Surgicare Supplies</span>
               </div>
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center space-x-8">
+            <ul className="hidden lg:flex items-center space-x-8">
               {navigation.map((item) => (
-                <div
+                <li
                   key={item.name}
                   className="relative"
                   onMouseEnter={() => item.submenu && setActiveSubmenu(item.name)}
                   onMouseLeave={() => setActiveSubmenu(null)}
+                  onFocus={() => item.submenu && setActiveSubmenu(item.name)}
+                  onBlur={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setActiveSubmenu(null);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Escape') setActiveSubmenu(null);
+                  }}
                 >
                   <Link
                     to={item.href}
+                    aria-current={location.pathname === item.href ? 'page' : undefined}
                     className={cn(
                       "flex items-center space-x-1 py-2 text-sm font-medium transition-colors link-underline",
                       location.pathname === item.href
@@ -71,13 +101,13 @@ export function Navbar() {
                     )}
                   >
                     <span>{item.name}</span>
-                    {item.submenu && <ChevronDown className="w-4 h-4" />}
+                    {item.submenu && <ChevronDown className="w-4 h-4" aria-hidden="true" />}
                   </Link>
-                  
+
                   {/* Submenu */}
                   <AnimatePresence>
                     {item.submenu && activeSubmenu === item.name && (
-                      <motion.div
+                      <motion.ul
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 10 }}
@@ -85,58 +115,54 @@ export function Navbar() {
                         className="absolute top-full left-0 w-48 py-2 mt-1 bg-card rounded-lg shadow-lg border"
                       >
                         {item.submenu.map((subItem) => (
-                          <Link
-                            key={subItem.name}
-                            to={subItem.href}
-                            className="block px-4 py-2 text-sm text-foreground hover:bg-accent hover:text-accent-foreground transition-colors"
-                          >
-                            {subItem.name}
-                          </Link>
+                          <li key={subItem.name}>
+                            <Link
+                              to={subItem.href}
+                              className="block px-4 py-2 text-sm text-foreground hover:bg-accent hover:text-accent-foreground focus:bg-accent transition-colors"
+                            >
+                              {subItem.name}
+                            </Link>
+                          </li>
                         ))}
-                      </motion.div>
+                      </motion.ul>
                     )}
                   </AnimatePresence>
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
 
             {/* Right side actions */}
-            <div className="flex items-center space-x-4">
-              {/* Search */}
+            <div className="flex items-center space-x-2 sm:space-x-4">
               <Button
                 variant="ghost"
                 size="icon"
                 onClick={() => setIsSearchOpen(true)}
-                className="hidden sm:flex"
+                aria-label="Search products"
               >
-                <Search className="w-5 h-5" />
+                <Search className="w-5 h-5" aria-hidden="true" />
               </Button>
 
-              {/* Account */}
-              <Button variant="ghost" size="icon" className="hidden sm:flex">
-                <User className="w-5 h-5" />
-              </Button>
-
-              {/* Cart */}
-              <Link to="/cart">
-                <Button variant="ghost" size="icon" className="relative">
-                  <ShoppingBag className="w-5 h-5" />
+              <Button asChild variant="ghost" size="icon" className="relative">
+                <Link to="/cart" aria-label={totalItems > 0 ? `Cart, ${totalItems} item${totalItems === 1 ? '' : 's'}` : 'Cart, empty'}>
+                  <ShoppingBag className="w-5 h-5" aria-hidden="true" />
                   {totalItems > 0 && (
-                    <span className="absolute -top-1 -right-1 w-5 h-5 bg-primary text-primary-foreground text-xs rounded-full flex items-center justify-center font-medium">
-                      {totalItems}
+                    <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1 bg-primary text-primary-foreground text-xs rounded-full flex items-center justify-center font-medium" aria-hidden="true">
+                      {totalItems > 99 ? '99+' : totalItems}
                     </span>
                   )}
-                </Button>
-              </Link>
+                </Link>
+              </Button>
 
-              {/* Mobile menu button */}
               <Button
                 variant="ghost"
                 size="icon"
                 className="lg:hidden"
                 onClick={() => setIsOpen(!isOpen)}
+                aria-label={isOpen ? 'Close menu' : 'Open menu'}
+                aria-expanded={isOpen}
+                aria-controls="mobile-menu"
               >
-                {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                {isOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
               </Button>
             </div>
           </div>
@@ -146,16 +172,18 @@ export function Navbar() {
         <AnimatePresence>
           {isOpen && (
             <motion.div
+              id="mobile-menu"
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="lg:hidden border-t bg-background"
+              className="lg:hidden border-t bg-background overflow-hidden"
             >
-              <div className="container-wide py-4 space-y-4">
+              <ul className="container-wide py-4 space-y-4">
                 {navigation.map((item) => (
-                  <div key={item.name}>
+                  <li key={item.name}>
                     <Link
                       to={item.href}
+                      aria-current={location.pathname === item.href ? 'page' : undefined}
                       className={cn(
                         "block py-2 text-base font-medium",
                         location.pathname === item.href
@@ -167,78 +195,85 @@ export function Navbar() {
                       {item.name}
                     </Link>
                     {item.submenu && (
-                      <div className="pl-4 mt-2 space-y-2">
+                      <ul className="pl-4 mt-2 space-y-2">
                         {item.submenu.map((subItem) => (
-                          <Link
-                            key={subItem.name}
-                            to={subItem.href}
-                            className="block py-1 text-sm text-muted-foreground hover:text-foreground"
-                            onClick={() => setIsOpen(false)}
-                          >
-                            {subItem.name}
-                          </Link>
+                          <li key={subItem.name}>
+                            <Link
+                              to={subItem.href}
+                              className="block py-1 text-sm text-muted-foreground hover:text-foreground"
+                              onClick={() => setIsOpen(false)}
+                            >
+                              {subItem.name}
+                            </Link>
+                          </li>
                         ))}
-                      </div>
+                      </ul>
                     )}
-                  </div>
+                  </li>
                 ))}
-                <div className="pt-4 border-t">
-                  <Button variant="hero" className="w-full" onClick={() => setIsOpen(false)}>
-                    <Search className="w-4 h-4 mr-2" />
+                <li className="pt-4 border-t">
+                  <Button
+                    variant="hero"
+                    className="w-full"
+                    onClick={() => {
+                      setIsOpen(false);
+                      setIsSearchOpen(true);
+                    }}
+                  >
+                    <Search className="w-4 h-4 mr-2" aria-hidden="true" />
                     Search Products
                   </Button>
-                </div>
-              </div>
+                </li>
+              </ul>
             </motion.div>
           )}
         </AnimatePresence>
       </header>
 
-      {/* Search Overlay */}
-      <AnimatePresence>
-        {isSearchOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[60] bg-background/95 backdrop-blur-sm"
-            onClick={() => setIsSearchOpen(false)}
+      {/* Search dialog (Escape closes, focus stays inside while open) */}
+      <Dialog open={isSearchOpen} onOpenChange={setIsSearchOpen}>
+        <DialogContent className="top-[20%] translate-y-0 sm:max-w-2xl">
+          <DialogTitle>Search products</DialogTitle>
+          <DialogDescription className="sr-only">Search by product, brand or skin concern.</DialogDescription>
+          <form
+            role="search"
+            onSubmit={(e) => {
+              e.preventDefault();
+              runSearch(query);
+            }}
           >
-            <motion.div
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              className="container-narrow pt-32"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="relative">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-6 h-6 text-muted-foreground" />
-                <input
-                  type="text"
-                  placeholder="Search for products, brands, or concerns..."
-                  className="w-full h-16 pl-14 pr-4 text-lg bg-card border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary"
-                  autoFocus
-                />
-              </div>
-              <div className="mt-6">
-                <p className="text-sm text-muted-foreground mb-3">Popular searches</p>
-                <div className="flex flex-wrap gap-2">
-                  {['CeraVe', 'Vitamin C', 'Sunscreen', 'Niacinamide', 'Moisturizer'].map((term) => (
-                    <Link
-                      key={term}
-                      to={`/shop?search=${term}`}
-                      className="px-4 py-2 bg-muted rounded-full text-sm hover:bg-accent transition-colors"
-                      onClick={() => setIsSearchOpen(false)}
-                    >
-                      {term}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <label htmlFor="site-search" className="sr-only">Search</label>
+            <div className="relative">
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" aria-hidden="true" />
+              <input
+                id="site-search"
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search for products, brands, or concerns..."
+                className="w-full h-14 pl-12 pr-4 text-base bg-card border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary"
+                autoComplete="off"
+                enterKeyHint="search"
+              />
+            </div>
+          </form>
+          <div>
+            <p className="text-sm text-muted-foreground mb-3">Popular searches</p>
+            <div className="flex flex-wrap gap-2">
+              {popularSearches.map((term) => (
+                <button
+                  key={term}
+                  type="button"
+                  onClick={() => runSearch(term)}
+                  className="px-4 py-2 bg-muted rounded-full text-sm hover:bg-accent transition-colors"
+                >
+                  {term}
+                </button>
+              ))}
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </>
   );
 }

@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Environment variables and Vercel CLI state
+.env
+.env.*
+!.env.example
+.vercel

@@ -1,11 +1,13 @@
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { useState } from 'react';
-import { Mail, Phone, MapPin, Clock, Send } from 'lucide-react';
+import { Mail, Phone, MapPin, Clock, MessageCircle } from 'lucide-react';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
+import { site } from '@/config/site';
+import { openWhatsApp, whatsappUrl } from '@/lib/whatsapp';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -17,8 +19,18 @@ export default function Contact() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    toast.success('Message sent! We\'ll get back to you within 24 hours.');
-    setFormData({ name: '', email: '', subject: '', message: '' });
+    openWhatsApp(
+      [
+        'Hello Annmed,',
+        '',
+        `Name: ${formData.name}`,
+        `Email: ${formData.email}`,
+        `Subject: ${formData.subject}`,
+        '',
+        formData.message,
+      ].join('\n')
+    );
+    toast.success('WhatsApp is opening with your message. Tap send to reach us.');
   };
 
   return (
@@ -30,7 +42,7 @@ export default function Contact() {
 
       <Navbar />
 
-      <main className="min-h-screen">
+      <main id="main" className="min-h-screen">
         {/* Hero */}
         <section className="bg-secondary py-16 md:py-24">
           <div className="container-wide text-center">
@@ -72,50 +84,53 @@ export default function Contact() {
                 <div className="space-y-6">
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                      <Mail className="w-5 h-5 text-primary" />
+                      <Mail className="w-5 h-5 text-primary" aria-hidden="true" />
                     </div>
                     <div>
                       <h3 className="font-medium mb-1">Email</h3>
-                      <a href="mailto:hello@annmed.com" className="text-muted-foreground hover:text-primary transition-colors">
-                        hello@annmed.com
+                      <a href={`mailto:${site.email}`} className="text-muted-foreground hover:text-primary transition-colors">
+                        {site.email}
                       </a>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                      <Phone className="w-5 h-5 text-primary" />
+                      <Phone className="w-5 h-5 text-primary" aria-hidden="true" />
                     </div>
                     <div>
                       <h3 className="font-medium mb-1">Phone</h3>
-                      <a href="tel:+2348012345678" className="text-muted-foreground hover:text-primary transition-colors">
-                        +234 801 234 5678
+                      <a href={`tel:${site.phoneE164}`} className="text-muted-foreground hover:text-primary transition-colors">
+                        {site.phoneDisplay}
+                      </a>
+                      <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="block text-sm text-primary hover:underline mt-1">
+                        Chat on WhatsApp
                       </a>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                      <MapPin className="w-5 h-5 text-primary" />
+                      <MapPin className="w-5 h-5 text-primary" aria-hidden="true" />
                     </div>
                     <div>
                       <h3 className="font-medium mb-1">Address</h3>
                       <p className="text-muted-foreground">
-                        123 Healthcare Drive,<br />
-                        Medical District, Lagos
+                        {site.address.line1},<br />
+                        {site.address.line2}
                       </p>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                      <Clock className="w-5 h-5 text-primary" />
+                      <Clock className="w-5 h-5 text-primary" aria-hidden="true" />
                     </div>
                     <div>
                       <h3 className="font-medium mb-1">Business Hours</h3>
                       <p className="text-muted-foreground">
-                        Mon - Fri: 9:00 AM - 6:00 PM<br />
-                        Sat: 10:00 AM - 4:00 PM
+                        {site.hours[0]}<br />
+                        {site.hours[1]}
                       </p>
                     </div>
                   </div>
@@ -134,9 +149,12 @@ export default function Contact() {
                   <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="grid sm:grid-cols-2 gap-6">
                       <div>
-                        <label className="block text-sm font-medium mb-2">Your Name</label>
+                        <label htmlFor="contact-name" className="block text-sm font-medium mb-2">Your Name</label>
                         <input
+                          id="contact-name"
                           type="text"
+                          autoComplete="name"
+                          maxLength={100}
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                           required
@@ -145,9 +163,12 @@ export default function Contact() {
                         />
                       </div>
                       <div>
-                        <label className="block text-sm font-medium mb-2">Email Address</label>
+                        <label htmlFor="contact-email" className="block text-sm font-medium mb-2">Email Address</label>
                         <input
+                          id="contact-email"
                           type="email"
+                          autoComplete="email"
+                          maxLength={200}
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                           required
@@ -157,9 +178,11 @@ export default function Contact() {
                       </div>
                     </div>
                     <div>
-                      <label className="block text-sm font-medium mb-2">Subject</label>
+                      <label htmlFor="contact-subject" className="block text-sm font-medium mb-2">Subject</label>
                       <input
+                        id="contact-subject"
                         type="text"
+                        maxLength={150}
                         value={formData.subject}
                         onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                         required
@@ -168,8 +191,10 @@ export default function Contact() {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium mb-2">Message</label>
+                      <label htmlFor="contact-message" className="block text-sm font-medium mb-2">Message</label>
                       <textarea
+                        id="contact-message"
+                        maxLength={2000}
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                         required
@@ -179,8 +204,8 @@ export default function Contact() {
                       />
                     </div>
                     <Button type="submit" variant="hero" size="xl" className="w-full sm:w-auto">
-                      <Send className="w-5 h-5 mr-2" />
-                      Send Message
+                      <MessageCircle className="w-5 h-5" aria-hidden="true" />
+                      Send via WhatsApp
                     </Button>
                   </form>
                 </div>

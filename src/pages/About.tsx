@@ -44,7 +44,7 @@ export default function About() {
 
       <Navbar />
 
-      <main className="min-h-screen">
+      <main id="main" className="min-h-screen">
         {/* Hero */}
         <section className="gradient-hero py-24 md:py-32">
           <div className="container-wide text-center">
@@ -99,7 +99,7 @@ export default function About() {
         </section>
 
         {/* Story */}
-        <section className="section-padding">
+        <section id="story" className="section-padding scroll-mt-24">
           <div className="container-narrow">
             <div className="grid md:grid-cols-2 gap-12 items-center">
               <motion.div
@@ -132,6 +132,8 @@ export default function About() {
               >
                 <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-xl">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=800&h=600&fit=crop"
                     alt="Skincare products"
                     className="w-full h-full object-cover"

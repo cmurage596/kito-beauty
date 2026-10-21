@@ -2,7 +2,9 @@ export interface Product {
   id: string;
   name: string;
   brand: string;
+  /** Whole naira. */
   price: number;
+  /** Whole naira; set when the product is on sale. */
   originalPrice?: number;
   image: string;
   category: string;
@@ -10,8 +12,6 @@ export interface Product {
   description: string;
   ingredients?: string;
   usage?: string;
-  rating: number;
-  reviewCount: number;
   inStock: boolean;
   isNew?: boolean;
   isBestSeller?: boolean;
@@ -21,20 +21,23 @@ export interface Product {
 export interface Brand {
   id: string;
   name: string;
-  logo: string;
   description: string;
   productCount: number;
 }
 
-export const brands: Brand[] = [
-  { id: "cerave", name: "CeraVe", logo: "/brands/cerave.png", description: "Developed with dermatologists", productCount: 24 },
-  { id: "garnier", name: "Garnier", logo: "/brands/garnier.png", description: "Natural beauty solutions", productCount: 32 },
-  { id: "nivea", name: "Nivea", logo: "/brands/nivea.png", description: "Trusted skincare since 1911", productCount: 28 },
-  { id: "la-roche-posay", name: "La Roche-Posay", logo: "/brands/lrp.png", description: "Dermatologist recommended", productCount: 36 },
-  { id: "neutrogena", name: "Neutrogena", logo: "/brands/neutrogena.png", description: "The #1 dermatologist brand", productCount: 42 },
-  { id: "the-ordinary", name: "The Ordinary", logo: "/brands/ordinary.png", description: "Clinical formulations with integrity", productCount: 56 },
-  { id: "simple", name: "Simple", logo: "/brands/simple.png", description: "Kind to skin", productCount: 18 },
-  { id: "cetaphil", name: "Cetaphil", logo: "/brands/cetaphil.png", description: "Gentle skincare for sensitive skin", productCount: 22 },
+export function brandSlug(brandName: string): string {
+  return brandName.toLowerCase().replace(/\s+/g, '-');
+}
+
+const brandList = [
+  { id: "cerave", name: "CeraVe", description: "Developed with dermatologists" },
+  { id: "garnier", name: "Garnier", description: "Natural beauty solutions" },
+  { id: "nivea", name: "Nivea", description: "Trusted skincare since 1911" },
+  { id: "la-roche-posay", name: "La Roche-Posay", description: "Dermatologist recommended" },
+  { id: "neutrogena", name: "Neutrogena", description: "The #1 dermatologist brand" },
+  { id: "the-ordinary", name: "The Ordinary", description: "Clinical formulations with integrity" },
+  { id: "simple", name: "Simple", description: "Kind to skin" },
+  { id: "cetaphil", name: "Cetaphil", description: "Gentle skincare for sensitive skin" },
 ];
 
 export const skinConcerns = [
@@ -46,15 +49,15 @@ export const skinConcerns = [
   { id: "oily", name: "Oily & Pores", icon: "🪷", description: "Control shine & minimize pores" },
 ];
 
-export const categories = [
-  { id: "cleansers", name: "Cleansers", count: 45 },
-  { id: "moisturizers", name: "Moisturizers", count: 52 },
-  { id: "serums", name: "Serums & Treatments", count: 68 },
-  { id: "sunscreen", name: "Sunscreen & SPF", count: 34 },
-  { id: "masks", name: "Face Masks", count: 28 },
-  { id: "toners", name: "Toners & Essences", count: 36 },
-  { id: "eye-care", name: "Eye Care", count: 22 },
-  { id: "lip-care", name: "Lip Care", count: 18 },
+const categoryList = [
+  { id: "cleansers", name: "Cleansers" },
+  { id: "moisturizers", name: "Moisturizers" },
+  { id: "serums", name: "Serums & Treatments" },
+  { id: "sunscreen", name: "Sunscreen & SPF" },
+  { id: "masks", name: "Face Masks" },
+  { id: "toners", name: "Toners & Essences" },
+  { id: "eye-care", name: "Eye Care" },
+  { id: "lip-care", name: "Lip Care" },
 ];
 
 export const products: Product[] = [
@@ -62,15 +65,13 @@ export const products: Product[] = [
     id: "1",
     name: "Hydrating Facial Cleanser",
     brand: "CeraVe",
-    price: 14.99,
+    price: 14990,
     image: "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&h=400&fit=crop",
     category: "cleansers",
     skinConcern: ["dryness", "sensitivity"],
     description: "A gentle, hydrating cleanser that removes dirt and makeup while helping to restore the skin's protective barrier.",
     ingredients: "Aqua, Glycerin, Ceramide NP, Ceramide AP, Ceramide EOP, Hyaluronic Acid",
     usage: "Massage onto damp skin, then rinse. Use morning and evening.",
-    rating: 4.8,
-    reviewCount: 2847,
     inStock: true,
     isBestSeller: true,
   },
@@ -78,15 +79,13 @@ export const products: Product[] = [
     id: "2",
     name: "Niacinamide 10% + Zinc 1%",
     brand: "The Ordinary",
-    price: 5.90,
+    price: 5900,
     image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&h=400&fit=crop",
     category: "serums",
     skinConcern: ["acne", "oily"],
     description: "A high-strength vitamin and mineral formula to reduce the appearance of blemishes and congestion.",
     ingredients: "Aqua, Niacinamide, Pentylene Glycol, Zinc PCA, Dimethyl Isosorbide",
     usage: "Apply a few drops to face AM and PM before heavier creams.",
-    rating: 4.6,
-    reviewCount: 5234,
     inStock: true,
     isBestSeller: true,
   },
@@ -94,14 +93,12 @@ export const products: Product[] = [
     id: "3",
     name: "Effaclar Duo+ Moisturiser",
     brand: "La Roche-Posay",
-    price: 18.50,
-    originalPrice: 22.00,
+    price: 18500,
+    originalPrice: 22000,
     image: "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=400&h=400&fit=crop",
     category: "moisturizers",
     skinConcern: ["acne", "oily"],
     description: "Triple-action moisturizer that targets blemishes, marks, and blackheads.",
-    rating: 4.7,
-    reviewCount: 1892,
     inStock: true,
     isOnSale: true,
   },
@@ -109,26 +106,22 @@ export const products: Product[] = [
     id: "4",
     name: "Micellar Cleansing Water",
     brand: "Garnier",
-    price: 8.99,
+    price: 8990,
     image: "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=400&h=400&fit=crop",
     category: "cleansers",
     skinConcern: ["sensitivity", "dryness"],
     description: "All-in-1 cleanser and makeup remover that's gentle on skin.",
-    rating: 4.5,
-    reviewCount: 3421,
     inStock: true,
   },
   {
     id: "5",
     name: "Hydro Boost Water Gel",
     brand: "Neutrogena",
-    price: 16.99,
+    price: 16990,
     image: "https://images.unsplash.com/photo-1570194065650-d99fb4b38b15?w=400&h=400&fit=crop",
     category: "moisturizers",
     skinConcern: ["dryness"],
     description: "Oil-free water gel moisturizer with hyaluronic acid for 48-hour hydration.",
-    rating: 4.4,
-    reviewCount: 2156,
     inStock: true,
     isNew: true,
   },
@@ -136,13 +129,11 @@ export const products: Product[] = [
     id: "6",
     name: "Gentle Skin Cleanser",
     brand: "Cetaphil",
-    price: 12.49,
+    price: 12490,
     image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=400&h=400&fit=crop",
     category: "cleansers",
     skinConcern: ["sensitivity", "dryness"],
     description: "Mild, soap-free cleanser ideal for sensitive skin.",
-    rating: 4.7,
-    reviewCount: 4532,
     inStock: true,
     isBestSeller: true,
   },
@@ -150,52 +141,44 @@ export const products: Product[] = [
     id: "7",
     name: "Hyaluronic Acid 2% + B5",
     brand: "The Ordinary",
-    price: 6.80,
+    price: 6800,
     image: "https://images.unsplash.com/photo-1617897903246-719242758050?w=400&h=400&fit=crop",
     category: "serums",
     skinConcern: ["dryness", "aging"],
     description: "Multi-depth hydration serum with low, medium, and high molecular weight HA.",
-    rating: 4.5,
-    reviewCount: 3892,
     inStock: true,
   },
   {
     id: "8",
     name: "Creme Soft Moisturiser",
     brand: "Nivea",
-    price: 6.99,
+    price: 6990,
     image: "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=400&h=400&fit=crop",
     category: "moisturizers",
     skinConcern: ["dryness"],
     description: "Rich moisturizing cream with almond oil and vitamin E.",
-    rating: 4.3,
-    reviewCount: 1876,
     inStock: true,
   },
   {
     id: "9",
     name: "Kind to Skin Hydrating Light Moisturiser",
     brand: "Simple",
-    price: 7.99,
+    price: 7990,
     image: "https://images.unsplash.com/photo-1631729371254-42c2892f0e6e?w=400&h=400&fit=crop",
     category: "moisturizers",
     skinConcern: ["sensitivity"],
     description: "Lightweight moisturizer with no artificial perfume or color.",
-    rating: 4.4,
-    reviewCount: 1234,
     inStock: true,
   },
   {
     id: "10",
     name: "Anthelios UVMune 400 SPF50+",
     brand: "La Roche-Posay",
-    price: 19.90,
+    price: 19900,
     image: "https://images.unsplash.com/photo-1556227834-09f1de7a7d14?w=400&h=400&fit=crop",
     category: "sunscreen",
     skinConcern: ["aging", "hyperpigmentation"],
     description: "Ultra-protection fluid with breakthrough UVA filter technology.",
-    rating: 4.9,
-    reviewCount: 2341,
     inStock: true,
     isNew: true,
     isBestSeller: true,
@@ -204,26 +187,22 @@ export const products: Product[] = [
     id: "11",
     name: "Alpha Arbutin 2% + HA",
     brand: "The Ordinary",
-    price: 8.90,
+    price: 8900,
     image: "https://images.unsplash.com/photo-1600428877878-1a0ff561571c?w=400&h=400&fit=crop",
     category: "serums",
     skinConcern: ["hyperpigmentation"],
     description: "Reduces the appearance of spots and hyperpigmentation.",
-    rating: 4.5,
-    reviewCount: 2876,
     inStock: true,
   },
   {
     id: "12",
     name: "PM Facial Moisturizing Lotion",
     brand: "CeraVe",
-    price: 15.99,
+    price: 15990,
     image: "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=400&h=400&fit=crop",
     category: "moisturizers",
     skinConcern: ["dryness", "sensitivity"],
     description: "Lightweight night moisturizer with niacinamide and essential ceramides.",
-    rating: 4.7,
-    reviewCount: 3124,
     inStock: true,
   },
 ];
@@ -235,4 +214,24 @@ export const pickupLocations = [
   { id: "4", name: "Annmed Lekki", address: "15 Admiralty Way, Lekki Phase 1", city: "Lagos", deliveryDays: "2-3" },
   { id: "5", name: "Annmed Abuja", address: "234 Wuse 2 District", city: "Abuja", deliveryDays: "3-4" },
   { id: "6", name: "Annmed Port Harcourt", address: "67 GRA Phase 2", city: "Port Harcourt", deliveryDays: "4-5" },
+];
+
+// Counts are derived from the catalogue so they always match what the shop shows.
+export const brands: Brand[] = brandList.map((b) => ({
+  ...b,
+  productCount: products.filter((p) => brandSlug(p.brand) === b.id).length,
+}));
+
+export const categories = categoryList.map((c) => ({
+  ...c,
+  count: products.filter((p) => p.category === c.id).length,
+}));
+
+export const deliveryZones = [
+  { zone: "Lagos Island & Victoria Island", days: "1-2 business days", cost: 1500, freeAbove: 15000 },
+  { zone: "Lagos Mainland (Ikeja, Surulere, Yaba)", days: "2-3 business days", cost: 2000, freeAbove: 20000 },
+  { zone: "Lagos Extended (Lekki, Ajah, Ikorodu)", days: "2-3 business days", cost: 2500, freeAbove: 25000 },
+  { zone: "Abuja", days: "3-4 business days", cost: 3500, freeAbove: 30000 },
+  { zone: "Port Harcourt, Ibadan, Benin", days: "4-5 business days", cost: 4000, freeAbove: 35000 },
+  { zone: "Other Major Cities", days: "5-7 business days", cost: 5000, freeAbove: 40000 },
 ];

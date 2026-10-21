@@ -16,7 +16,7 @@ const faqCategories = [
       },
       {
         question: "How do I track my order?",
-        answer: "Once your order is shipped, you'll receive an SMS and email with tracking information. You can also log into your account to view order status."
+        answer: "Message us on WhatsApp with your name and order details and we'll give you an update. We also message you when your order is ready for pickup."
       },
       {
         question: "Is there a minimum order amount?",
@@ -111,7 +111,7 @@ export default function FAQs() {
 
       <Navbar />
 
-      <main className="min-h-screen">
+      <main id="main" className="min-h-screen">
         {/* Hero */}
         <section className="bg-secondary py-16 md:py-24">
           <div className="container-wide text-center">
@@ -155,7 +155,11 @@ export default function FAQs() {
                         className="bg-card rounded-xl border overflow-hidden"
                       >
                         <button
+                          type="button"
                           onClick={() => toggleItem(id)}
+                          aria-expanded={isOpen}
+                          aria-controls={`faq-panel-${id}`}
+                          id={`faq-button-${id}`}
                           className="w-full flex items-center justify-between p-6 text-left"
                         >
                           <span className="font-medium pr-4">{faq.question}</span>
@@ -164,10 +168,14 @@ export default function FAQs() {
                               "w-5 h-5 text-muted-foreground flex-shrink-0 transition-transform",
                               isOpen && "rotate-180"
                             )}
+                            aria-hidden="true"
                           />
                         </button>
                         {isOpen && (
                           <motion.div
+                            id={`faq-panel-${id}`}
+                            role="region"
+                            aria-labelledby={`faq-button-${id}`}
                             initial={{ opacity: 0, height: 0 }}
                             animate={{ opacity: 1, height: 'auto' }}
                             className="px-6 pb-6"

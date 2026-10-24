@@ -55,8 +55,8 @@ export function Navbar() {
       {/* Top announcement bar */}
       <div className="bg-primary text-primary-foreground py-2 px-4 text-center text-sm font-medium">
         <p>
-          <Link to="/delivery" className="hover:underline">Free delivery on qualifying orders</Link>
-          {' '}• Authentic products guaranteed
+          <Link to="/delivery" className="hover:underline">Free delivery in Nairobi CBD • Pickup Mtaani countrywide</Link>
+          
         </p>
       </div>
 

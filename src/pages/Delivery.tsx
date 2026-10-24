@@ -1,18 +1,19 @@
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
-import { MapPin, Clock, Truck, CheckCircle } from 'lucide-react';
+import { MapPin, Truck, CheckCircle } from 'lucide-react';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
-import { pickupLocations, deliveryZones } from '@/data/products';
+import { deliveryOptions } from '@/data/products';
 import { formatPrice } from '@/lib/money';
 
+const optionIcons = { cbd: Truck, mtaani: MapPin } as const;
 
 export default function Delivery() {
   return (
     <>
       <Helmet>
-        <title>Delivery & Pickup Information | Annmed Surgicare Supplies</title>
-        <meta name="description" content="Learn about our delivery options and pickup locations. Fast, reliable delivery across Nigeria with multiple pickup points for your convenience." />
+        <title>Delivery | Annmed Surgicare Supplies</title>
+        <meta name="description" content="Free delivery within Nairobi CBD, and collection from any Pickup Mtaani agent across Kenya." />
       </Helmet>
 
       <Navbar />
@@ -26,7 +27,7 @@ export default function Delivery() {
               animate={{ opacity: 1, y: 0 }}
               className="heading-xl"
             >
-              Delivery & Pickup
+              Delivery
             </motion.h1>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -34,95 +35,51 @@ export default function Delivery() {
               transition={{ delay: 0.1 }}
               className="body-lg text-muted-foreground max-w-2xl mx-auto mt-4"
             >
-              Fast, reliable delivery to your preferred pickup location across Nigeria
+              Free delivery in Nairobi CBD, or collect from a Pickup Mtaani agent near you anywhere in Kenya
             </motion.p>
           </div>
         </section>
 
-        {/* Delivery Zones */}
+        {/* Options */}
         <section className="section-padding">
-          <div className="container-wide">
-            <div className="text-center mb-12">
-              <h2 className="heading-lg">Delivery Zones & Rates</h2>
-              <p className="body-md text-muted-foreground mt-4">
-                Free delivery available on qualifying orders
-              </p>
+          <div className="container-narrow">
+            <div className="grid md:grid-cols-2 gap-6">
+              {deliveryOptions.map((option, index) => {
+                const Icon = optionIcons[option.id];
+                return (
+                  <motion.div
+                    key={option.id}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.1 }}
+                    className="bg-card rounded-xl p-6 shadow-card border"
+                  >
+                    <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+                      <Icon className="w-6 h-6 text-primary" aria-hidden="true" />
+                    </div>
+                    <h2 className="font-display font-semibold text-xl mb-2">{option.name}</h2>
+                    <p className="text-muted-foreground mb-4">{option.summary}</p>
+                    <p className="flex items-center gap-2 text-sm font-medium text-primary">
+                      <CheckCircle className="w-4 h-4" aria-hidden="true" />
+                      {option.fee === 0 ? 'Free' : option.fee ? formatPrice(option.fee) : 'Agent fee confirmed on WhatsApp'}
+                    </p>
+                  </motion.div>
+                );
+              })}
             </div>
-
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {deliveryZones.map((zone, index) => (
-                <motion.div
-                  key={zone.zone}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="bg-card rounded-xl p-6 shadow-card border"
-                >
-                  <h3 className="font-display font-semibold text-lg mb-4">{zone.zone}</h3>
-                  <div className="space-y-3">
-                    <div className="flex items-center gap-3">
-                      <Clock className="w-5 h-5 text-primary" aria-hidden="true" />
-                      <span className="text-sm">{zone.days}</span>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <Truck className="w-5 h-5 text-primary" aria-hidden="true" />
-                      <span className="text-sm">Standard: {formatPrice(zone.cost)}</span>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <CheckCircle className="w-5 h-5 text-primary" aria-hidden="true" />
-                      <span className="text-sm text-primary font-medium">
-                        Free above {formatPrice(zone.freeAbove)}
-                      </span>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Pickup Locations */}
-        <section className="section-padding bg-secondary">
-          <div className="container-wide">
-            <div className="text-center mb-12">
-              <h2 className="heading-lg">Pickup Locations</h2>
-              <p className="body-md text-muted-foreground mt-4">
-                Collect your order from any of our convenient pickup points
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {pickupLocations.map((location, index) => (
-                <motion.div
-                  key={location.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="bg-card rounded-xl p-6 shadow-card"
-                >
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                      <MapPin className="w-6 h-6 text-primary" aria-hidden="true" />
-                    </div>
-                    <div>
-                      <h3 className="font-display font-semibold mb-1">{location.name}</h3>
-                      <p className="text-sm text-muted-foreground mb-2">{location.address}</p>
-                      <p className="text-sm text-muted-foreground">{location.city}</p>
-                      <p className="text-sm text-primary font-medium mt-2">
-                        Delivery: {location.deliveryDays} days
-                      </p>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
+            <p className="text-sm text-muted-foreground mt-6 text-center">
+              Not sure where your nearest agent is? Find one on the{' '}
+              <a href="https://pickupmtaani.com" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2">
+                Pickup Mtaani website
+              </a>{' '}
+              or ask us on WhatsApp.
+            </p>
           </div>
         </section>
 
         {/* How It Works */}
-        <section className="section-padding">
+        <section className="section-padding bg-secondary">
           <div className="container-narrow">
             <div className="text-center mb-12">
               <h2 className="heading-lg">How It Works</h2>
@@ -131,9 +88,9 @@ export default function Delivery() {
             <div className="space-y-8">
               {[
                 { step: 1, title: "Add to Cart", desc: "Browse our collection and add the products you want to your cart." },
-                { step: 2, title: "Order on WhatsApp", desc: "Choose your pickup point and tap \"Order on WhatsApp\". Your order is filled in for you; just send the message." },
-                { step: 3, title: "Confirm & Pay", desc: "We confirm availability, the delivery fee and payment details with you on WhatsApp." },
-                { step: 4, title: "Collect Your Order", desc: "We message you when your order is ready. Visit the pickup location to collect your items." },
+                { step: 2, title: "Choose delivery", desc: "Pick free Nairobi CBD delivery or a Pickup Mtaani agent, and tell us where." },
+                { step: 3, title: "Order on WhatsApp", desc: "Tap \"Order on WhatsApp\". Your order is filled in for you; just send the message." },
+                { step: 4, title: "Confirm & receive", desc: "We confirm availability and payment with you, then deliver in the CBD or send it to your Pickup Mtaani agent." },
               ].map((item, index) => (
                 <motion.div
                   key={item.step}

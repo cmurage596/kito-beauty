@@ -6,19 +6,29 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { Button } from '@/components/ui/button';
 import { useCart } from '@/context/CartContext';
-import { pickupLocations } from '@/data/products';
+import { deliveryOptions, type DeliveryOptionId } from '@/data/products';
 import { formatPrice } from '@/lib/money';
 import { openWhatsApp } from '@/lib/whatsapp';
 import { useState } from 'react';
 import { toast } from 'sonner';
+import { cn } from '@/lib/utils';
 
 export default function Cart() {
   const { items, updateQuantity, removeFromCart, totalPrice } = useCart();
-  const [selectedLocation, setSelectedLocation] = useState(pickupLocations[0].id);
+  const [deliveryId, setDeliveryId] = useState<DeliveryOptionId>('cbd');
+  const [deliveryDetail, setDeliveryDetail] = useState('');
+  const [detailError, setDetailError] = useState(false);
 
-  const location = pickupLocations.find(l => l.id === selectedLocation) ?? pickupLocations[0];
+  const delivery = deliveryOptions.find(o => o.id === deliveryId) ?? deliveryOptions[0];
+  const deliveryFeeText = delivery.fee === 0 ? 'Free' : delivery.fee ? formatPrice(delivery.fee) : 'Confirmed on WhatsApp';
 
   const handleWhatsAppOrder = () => {
+    const detail = deliveryDetail.trim();
+    if (!detail) {
+      setDetailError(true);
+      document.getElementById('delivery-detail')?.focus();
+      return;
+    }
     const lines = [
       'Hello Annmed, I would like to order:',
       '',
@@ -28,9 +38,10 @@ export default function Cart() {
       ),
       '',
       `Subtotal: ${formatPrice(totalPrice)}`,
-      `Pickup location: ${location.name}, ${location.address}, ${location.city}`,
+      `Delivery: ${delivery.name} (${deliveryFeeText})`,
+      `${delivery.detailLabel}: ${detail}`,
       '',
-      'Please confirm availability, the delivery fee and how to pay. Thank you!',
+      'Please confirm availability and how to pay. Thank you!',
     ];
     openWhatsApp(lines.join('\n'));
     toast.success('WhatsApp is opening with your order. Send the message to place it.');
@@ -157,25 +168,62 @@ export default function Cart() {
                 <div className="bg-card rounded-xl p-6 shadow-card sticky top-24">
                   <h2 className="font-display text-xl font-semibold mb-6">Order Summary</h2>
 
-                  {/* Pickup Location */}
-                  <div className="mb-6">
-                    <label htmlFor="pickup-location" className="text-sm font-medium mb-2 flex items-center gap-2">
+                  {/* Delivery */}
+                  <fieldset className="mb-6">
+                    <legend className="text-sm font-medium mb-3 flex items-center gap-2">
                       <MapPin className="w-4 h-4 text-primary" aria-hidden="true" />
-                      Pickup Location
-                    </label>
-                    <select
-                      id="pickup-location"
-                      value={selectedLocation}
-                      onChange={(e) => setSelectedLocation(e.target.value)}
-                      className="w-full h-12 px-4 rounded-lg border bg-background focus:outline-none focus:ring-2 focus:ring-primary"
-                    >
-                      {pickupLocations.map(loc => (
-                        <option key={loc.id} value={loc.id}>
-                          {loc.name} ({loc.deliveryDays} days)
-                        </option>
+                      Delivery
+                    </legend>
+                    <div className="space-y-2">
+                      {deliveryOptions.map(option => (
+                        <label
+                          key={option.id}
+                          className={cn(
+                            'flex gap-3 p-3 rounded-lg border cursor-pointer transition-colors',
+                            deliveryId === option.id ? 'border-primary bg-primary/5' : 'hover:bg-muted'
+                          )}
+                        >
+                          <input
+                            type="radio"
+                            name="delivery"
+                            value={option.id}
+                            checked={deliveryId === option.id}
+                            onChange={() => setDeliveryId(option.id)}
+                            className="accent-primary w-4 h-4 mt-1"
+                          />
+                          <span>
+                            <span className="block text-sm font-medium">{option.name}</span>
+                            <span className="block text-xs text-muted-foreground">{option.summary}</span>
+                          </span>
+                        </label>
                       ))}
-                    </select>
-                  </div>
+                    </div>
+                    <label htmlFor="delivery-detail" className="block text-sm font-medium mt-4 mb-2">
+                      {delivery.detailLabel}
+                    </label>
+                    <input
+                      id="delivery-detail"
+                      type="text"
+                      value={deliveryDetail}
+                      onChange={(e) => {
+                        setDeliveryDetail(e.target.value);
+                        if (detailError) setDetailError(false);
+                      }}
+                      placeholder={delivery.detailPlaceholder}
+                      maxLength={120}
+                      aria-invalid={detailError}
+                      aria-describedby={detailError ? 'delivery-detail-error' : undefined}
+                      className={cn(
+                        'w-full h-12 px-4 rounded-lg border bg-background focus:outline-none focus:ring-2 focus:ring-primary',
+                        detailError && 'border-destructive'
+                      )}
+                    />
+                    {detailError && (
+                      <p id="delivery-detail-error" className="text-sm text-destructive mt-2">
+                        Tell us where to deliver so we can confirm your order.
+                      </p>
+                    )}
+                  </fieldset>
 
                   <dl className="space-y-3 pb-4 border-b">
                     <div className="flex justify-between">
@@ -184,12 +232,13 @@ export default function Cart() {
                     </div>
                     <div className="flex justify-between gap-4">
                       <dt className="text-muted-foreground">Delivery</dt>
-                      <dd className="text-right text-sm">Confirmed on WhatsApp</dd>
+                      <dd className={cn('text-right text-sm', delivery.fee === 0 && 'text-primary font-medium')}>
+                        {deliveryFeeText}
+                      </dd>
                     </div>
                   </dl>
                   <p className="text-xs text-muted-foreground mt-3">
-                    Delivery fees depend on your area. See our{' '}
-                    <Link to="/delivery" className="text-primary underline underline-offset-2">delivery rates</Link>.
+                    <Link to="/delivery" className="text-primary underline underline-offset-2">How delivery works</Link>
                   </p>
 
                   <Button

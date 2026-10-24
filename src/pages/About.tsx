@@ -220,13 +220,12 @@ export default function About() {
               >
                 <h2 className="heading-lg mb-6">Delivery You Can Count On</h2>
                 <p className="text-muted-foreground mb-4">
-                  We understand that when you order skincare products, you want them fast. 
-                  That's why we've partnered with reliable delivery services to ensure your 
-                  orders reach your preferred pickup location quickly and safely.
+                  We understand that when you order skincare products, you want them fast.
+                  Orders within Nairobi CBD are delivered to you free of charge.
                 </p>
                 <p className="text-muted-foreground">
-                  Choose from our network of pickup locations across Nigeria, and enjoy 
-                  the convenience of collecting your order when it suits you.
+                  Anywhere else in Kenya, collect your order from the Pickup Mtaani agent
+                  nearest you, whenever it suits you.
                 </p>
               </motion.div>
             </div>

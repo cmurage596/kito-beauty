@@ -207,15 +207,6 @@ export const products: Product[] = [
   },
 ];
 
-export const pickupLocations = [
-  { id: "1", name: "Annmed Central Hub", address: "123 Healthcare Drive, Medical District", city: "Lagos", deliveryDays: "1-2" },
-  { id: "2", name: "Annmed Victoria Island", address: "45 Adeola Odeku Street", city: "Lagos", deliveryDays: "1-2" },
-  { id: "3", name: "Annmed Ikeja", address: "78 Allen Avenue", city: "Lagos", deliveryDays: "2-3" },
-  { id: "4", name: "Annmed Lekki", address: "15 Admiralty Way, Lekki Phase 1", city: "Lagos", deliveryDays: "2-3" },
-  { id: "5", name: "Annmed Abuja", address: "234 Wuse 2 District", city: "Abuja", deliveryDays: "3-4" },
-  { id: "6", name: "Annmed Port Harcourt", address: "67 GRA Phase 2", city: "Port Harcourt", deliveryDays: "4-5" },
-];
-
 // Counts are derived from the catalogue so they always match what the shop shows.
 export const brands: Brand[] = brandList.map((b) => ({
   ...b,
@@ -227,11 +218,34 @@ export const categories = categoryList.map((c) => ({
   count: products.filter((p) => p.category === c.id).length,
 }));
 
-export const deliveryZones = [
-  { zone: "Lagos Island & Victoria Island", days: "1-2 business days", cost: 130, freeAbove: 1300 },
-  { zone: "Lagos Mainland (Ikeja, Surulere, Yaba)", days: "2-3 business days", cost: 170, freeAbove: 1700 },
-  { zone: "Lagos Extended (Lekki, Ajah, Ikorodu)", days: "2-3 business days", cost: 210, freeAbove: 2100 },
-  { zone: "Abuja", days: "3-4 business days", cost: 300, freeAbove: 2600 },
-  { zone: "Port Harcourt, Ibadan, Benin", days: "4-5 business days", cost: 340, freeAbove: 3000 },
-  { zone: "Other Major Cities", days: "5-7 business days", cost: 430, freeAbove: 3400 },
+export type DeliveryOptionId = "cbd" | "mtaani";
+
+export interface DeliveryOption {
+  id: DeliveryOptionId;
+  name: string;
+  summary: string;
+  /** What the customer tells us so we can deliver. */
+  detailLabel: string;
+  detailPlaceholder: string;
+  /** Whole KES, or null when the fee is confirmed on WhatsApp. */
+  fee: number | null;
+}
+
+export const deliveryOptions: DeliveryOption[] = [
+  {
+    id: "cbd",
+    name: "Free delivery in Nairobi CBD",
+    summary: "We bring your order to you anywhere within Nairobi CBD, free of charge.",
+    detailLabel: "Building or street in the CBD",
+    detailPlaceholder: "e.g. Kimathi Street, Kenya Cinema Plaza",
+    fee: 0,
+  },
+  {
+    id: "mtaani",
+    name: "Pickup Mtaani agent",
+    summary: "Collect from the Pickup Mtaani agent nearest you, anywhere in Kenya. The agent fee is confirmed on WhatsApp.",
+    detailLabel: "Your nearest Pickup Mtaani agent or area",
+    detailPlaceholder: "e.g. Pickup Mtaani Rongai, Tumaini",
+    fee: null,
+  },
 ];

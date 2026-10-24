@@ -12,7 +12,7 @@ const Index = () => {
     <>
       <Helmet>
         <title>Annmed Surgicare Supplies | Premium Skincare & Cosmetics</title>
-        <meta name="description" content="Discover authentic skincare and cosmetics from CeraVe, The Ordinary, La Roche-Posay & more. Fast delivery to your preferred pickup location. 100% genuine products guaranteed." />
+        <meta name="description" content="Discover authentic skincare and cosmetics from CeraVe, The Ordinary, La Roche-Posay & more. Free delivery in Nairobi CBD and Pickup Mtaani countrywide. 100% genuine products guaranteed." />
       </Helmet>
       
       <Navbar />

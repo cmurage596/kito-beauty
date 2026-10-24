@@ -12,19 +12,19 @@ const faqCategories = [
     faqs: [
       {
         question: "How long does delivery take?",
-        answer: "Delivery times vary by location. Lagos Island/VI orders typically arrive in 1-2 business days, Lagos Mainland in 2-3 days, and other cities in 3-7 business days."
+        answer: "Delivery in Nairobi CBD is free. Everywhere else in Kenya, we send your order to the Pickup Mtaani agent you choose; delivery time depends on the agent's location, and we confirm it with you on WhatsApp."
       },
       {
         question: "How do I track my order?",
-        answer: "Message us on WhatsApp with your name and order details and we'll give you an update. We also message you when your order is ready for pickup."
+        answer: "Message us on WhatsApp with your name and order details and we'll give you an update. For Pickup Mtaani orders, Pickup Mtaani also notifies you when your parcel reaches the agent."
       },
       {
         question: "Is there a minimum order amount?",
         answer: "There's no minimum order amount. However, free delivery is available on orders above certain thresholds depending on your delivery zone."
       },
       {
-        question: "Can I change my pickup location after ordering?",
-        answer: "Yes, you can change your pickup location within 2 hours of placing your order by contacting our customer support team."
+        question: "Can I change my delivery details after ordering?",
+        answer: "Yes. Message us on WhatsApp as soon as possible, before your order is dispatched, and we'll update it."
       },
     ]
   },

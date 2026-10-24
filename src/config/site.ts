@@ -5,8 +5,8 @@ export const site = {
   name: "Annmed Surgicare Supplies",
   shortName: "Annmed",
   tagline: "Surgicare Supplies",
-  phoneDisplay: "+234 801 234 5678",
-  phoneE164: "+2348012345678",
+  phoneDisplay: "0715 913 075",
+  phoneE164: "+254715913075",
   // Orders and chats go here (testing number: 0715 913 075, Kenya).
   // wa.me expects the number in international format without "+" or spaces.
   whatsappNumber: "254715913075",
@@ -14,8 +14,8 @@ export const site = {
   currency: "KES" as CurrencyCode,
   email: "hello@annmed.com",
   address: {
-    line1: "123 Healthcare Drive",
-    line2: "Medical District, Lagos",
+    line1: "Nairobi CBD",
+    line2: "Nairobi, Kenya",
   },
   hours: ["Mon - Fri: 9:00 AM - 6:00 PM", "Sat: 10:00 AM - 4:00 PM"],
 };

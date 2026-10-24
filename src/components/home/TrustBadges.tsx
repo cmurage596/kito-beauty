@@ -9,8 +9,8 @@ const features = [
   },
   {
     icon: Truck,
-    title: "Fast Delivery",
-    description: "Swift delivery to your preferred pickup location",
+    title: "Free CBD Delivery",
+    description: "Free in Nairobi CBD, Pickup Mtaani agents countrywide",
   },
   {
     icon: RefreshCw,

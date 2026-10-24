@@ -7,7 +7,7 @@ import { Footer } from '@/components/layout/Footer';
 import { Button } from '@/components/ui/button';
 import { useCart } from '@/context/CartContext';
 import { pickupLocations } from '@/data/products';
-import { formatNaira } from '@/lib/money';
+import { formatPrice } from '@/lib/money';
 import { openWhatsApp } from '@/lib/whatsapp';
 import { useState } from 'react';
 import { toast } from 'sonner';
@@ -24,10 +24,10 @@ export default function Cart() {
       '',
       ...items.map(
         (item, i) =>
-          `${i + 1}. ${item.product.name} (${item.product.brand}) x ${item.quantity} = ${formatNaira(item.product.price * item.quantity)}`
+          `${i + 1}. ${item.product.name} (${item.product.brand}) x ${item.quantity} = ${formatPrice(item.product.price * item.quantity)}`
       ),
       '',
-      `Subtotal: ${formatNaira(totalPrice)}`,
+      `Subtotal: ${formatPrice(totalPrice)}`,
       `Pickup location: ${location.name}, ${location.address}, ${location.city}`,
       '',
       'Please confirm availability, the delivery fee and how to pay. Thank you!',
@@ -132,7 +132,7 @@ export default function Cart() {
                           </button>
                         </div>
                         <p className="font-display font-semibold">
-                          {formatNaira(item.product.price * item.quantity)}
+                          {formatPrice(item.product.price * item.quantity)}
                         </p>
                       </div>
                     </div>
@@ -180,7 +180,7 @@ export default function Cart() {
                   <dl className="space-y-3 pb-4 border-b">
                     <div className="flex justify-between">
                       <dt className="text-muted-foreground">Subtotal</dt>
-                      <dd>{formatNaira(totalPrice)}</dd>
+                      <dd>{formatPrice(totalPrice)}</dd>
                     </div>
                     <div className="flex justify-between gap-4">
                       <dt className="text-muted-foreground">Delivery</dt>

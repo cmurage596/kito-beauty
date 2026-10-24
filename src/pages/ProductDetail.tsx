@@ -8,7 +8,7 @@ import { Footer } from '@/components/layout/Footer';
 import { Button } from '@/components/ui/button';
 import { products, categories, skinConcerns, brandSlug } from '@/data/products';
 import { useCart } from '@/context/CartContext';
-import { formatNaira } from '@/lib/money';
+import { formatPrice } from '@/lib/money';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { ProductGrid } from '@/components/home/ProductGrid';
@@ -159,12 +159,12 @@ export default function ProductDetail() {
                 {/* Price */}
                 <div className="flex items-baseline gap-3 mb-6">
                   <span className="font-display text-3xl font-semibold text-foreground">
-                    {formatNaira(product.price)}
+                    {formatPrice(product.price)}
                   </span>
                   {product.originalPrice && (
                     <span className="text-xl text-muted-foreground line-through">
                       <span className="sr-only">Was </span>
-                      {formatNaira(product.originalPrice)}
+                      {formatPrice(product.originalPrice)}
                     </span>
                   )}
                 </div>

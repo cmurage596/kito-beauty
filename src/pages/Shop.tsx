@@ -11,12 +11,11 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '
 import { products, brands, categories, skinConcerns, brandSlug } from '@/data/products';
 import { cn } from '@/lib/utils';
 
-// Whole naira; max is exclusive.
+// Whole KES; max is exclusive.
 const priceRanges = [
-  { id: 'under-5000', label: 'Under ₦5,000', min: 0, max: 5000 },
-  { id: '5000-10000', label: '₦5,000 - ₦10,000', min: 5000, max: 10000 },
-  { id: '10000-20000', label: '₦10,000 - ₦20,000', min: 10000, max: 20000 },
-  { id: 'over-20000', label: 'Over ₦20,000', min: 20000, max: Infinity },
+  { id: 'under-750', label: 'Under KES 750', min: 0, max: 750 },
+  { id: '750-1250', label: 'KES 750 - 1,250', min: 750, max: 1250 },
+  { id: 'over-1250', label: 'Over KES 1,250', min: 1250, max: Infinity },
 ];
 
 const sortOptions = [

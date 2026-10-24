@@ -35,7 +35,7 @@ To test on a phone on the same Wi-Fi, run `npm run dev -- --host` and open the p
 | WhatsApp order message                            | `src/pages/Cart.tsx`          |
 | Security headers, caching, page routing on Vercel | `vercel.json`                 |
 
-Prices in `src/data/products.ts` are whole naira (for example `14990` is ₦14,990).
+Prices in `src/data/products.ts` are whole Kenya shillings (for example `1270` is KES 1,270). The currency is set in `src/config/site.ts`.
 
 ## Deploying
 

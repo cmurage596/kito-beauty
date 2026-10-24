@@ -4,7 +4,7 @@ import { ShoppingBag } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Product } from '@/data/products';
 import { useCart } from '@/context/CartContext';
-import { formatNaira } from '@/lib/money';
+import { formatPrice } from '@/lib/money';
 import { toast } from 'sonner';
 
 interface ProductCardProps {
@@ -71,12 +71,12 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
 
           <div className="flex flex-wrap items-baseline gap-x-2">
             <span className="font-display text-lg font-semibold text-foreground">
-              {formatNaira(product.price)}
+              {formatPrice(product.price)}
             </span>
             {product.originalPrice && (
               <span className="text-sm text-muted-foreground line-through">
                 <span className="sr-only">Was </span>
-                {formatNaira(product.originalPrice)}
+                {formatPrice(product.originalPrice)}
               </span>
             )}
           </div>

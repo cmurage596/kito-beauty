@@ -2,9 +2,9 @@ export interface Product {
   id: string;
   name: string;
   brand: string;
-  /** Whole naira. */
+  /** Whole units of site.currency (KES). */
   price: number;
-  /** Whole naira; set when the product is on sale. */
+  /** Whole units of site.currency; set when the product is on sale. */
   originalPrice?: number;
   image: string;
   category: string;
@@ -65,7 +65,7 @@ export const products: Product[] = [
     id: "1",
     name: "Hydrating Facial Cleanser",
     brand: "CeraVe",
-    price: 14990,
+    price: 1270,
     image: "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&h=400&fit=crop",
     category: "cleansers",
     skinConcern: ["dryness", "sensitivity"],
@@ -79,7 +79,7 @@ export const products: Product[] = [
     id: "2",
     name: "Niacinamide 10% + Zinc 1%",
     brand: "The Ordinary",
-    price: 5900,
+    price: 500,
     image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&h=400&fit=crop",
     category: "serums",
     skinConcern: ["acne", "oily"],
@@ -93,8 +93,8 @@ export const products: Product[] = [
     id: "3",
     name: "Effaclar Duo+ Moisturiser",
     brand: "La Roche-Posay",
-    price: 18500,
-    originalPrice: 22000,
+    price: 1570,
+    originalPrice: 1870,
     image: "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=400&h=400&fit=crop",
     category: "moisturizers",
     skinConcern: ["acne", "oily"],
@@ -106,7 +106,7 @@ export const products: Product[] = [
     id: "4",
     name: "Micellar Cleansing Water",
     brand: "Garnier",
-    price: 8990,
+    price: 760,
     image: "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=400&h=400&fit=crop",
     category: "cleansers",
     skinConcern: ["sensitivity", "dryness"],
@@ -117,7 +117,7 @@ export const products: Product[] = [
     id: "5",
     name: "Hydro Boost Water Gel",
     brand: "Neutrogena",
-    price: 16990,
+    price: 1440,
     image: "https://images.unsplash.com/photo-1570194065650-d99fb4b38b15?w=400&h=400&fit=crop",
     category: "moisturizers",
     skinConcern: ["dryness"],
@@ -129,7 +129,7 @@ export const products: Product[] = [
     id: "6",
     name: "Gentle Skin Cleanser",
     brand: "Cetaphil",
-    price: 12490,
+    price: 1060,
     image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=400&h=400&fit=crop",
     category: "cleansers",
     skinConcern: ["sensitivity", "dryness"],
@@ -141,7 +141,7 @@ export const products: Product[] = [
     id: "7",
     name: "Hyaluronic Acid 2% + B5",
     brand: "The Ordinary",
-    price: 6800,
+    price: 580,
     image: "https://images.unsplash.com/photo-1617897903246-719242758050?w=400&h=400&fit=crop",
     category: "serums",
     skinConcern: ["dryness", "aging"],
@@ -152,7 +152,7 @@ export const products: Product[] = [
     id: "8",
     name: "Creme Soft Moisturiser",
     brand: "Nivea",
-    price: 6990,
+    price: 590,
     image: "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=400&h=400&fit=crop",
     category: "moisturizers",
     skinConcern: ["dryness"],
@@ -163,7 +163,7 @@ export const products: Product[] = [
     id: "9",
     name: "Kind to Skin Hydrating Light Moisturiser",
     brand: "Simple",
-    price: 7990,
+    price: 680,
     image: "https://images.unsplash.com/photo-1631729371254-42c2892f0e6e?w=400&h=400&fit=crop",
     category: "moisturizers",
     skinConcern: ["sensitivity"],
@@ -174,7 +174,7 @@ export const products: Product[] = [
     id: "10",
     name: "Anthelios UVMune 400 SPF50+",
     brand: "La Roche-Posay",
-    price: 19900,
+    price: 1690,
     image: "https://images.unsplash.com/photo-1556227834-09f1de7a7d14?w=400&h=400&fit=crop",
     category: "sunscreen",
     skinConcern: ["aging", "hyperpigmentation"],
@@ -187,7 +187,7 @@ export const products: Product[] = [
     id: "11",
     name: "Alpha Arbutin 2% + HA",
     brand: "The Ordinary",
-    price: 8900,
+    price: 760,
     image: "https://images.unsplash.com/photo-1600428877878-1a0ff561571c?w=400&h=400&fit=crop",
     category: "serums",
     skinConcern: ["hyperpigmentation"],
@@ -198,7 +198,7 @@ export const products: Product[] = [
     id: "12",
     name: "PM Facial Moisturizing Lotion",
     brand: "CeraVe",
-    price: 15990,
+    price: 1360,
     image: "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=400&h=400&fit=crop",
     category: "moisturizers",
     skinConcern: ["dryness", "sensitivity"],
@@ -228,10 +228,10 @@ export const categories = categoryList.map((c) => ({
 }));
 
 export const deliveryZones = [
-  { zone: "Lagos Island & Victoria Island", days: "1-2 business days", cost: 1500, freeAbove: 15000 },
-  { zone: "Lagos Mainland (Ikeja, Surulere, Yaba)", days: "2-3 business days", cost: 2000, freeAbove: 20000 },
-  { zone: "Lagos Extended (Lekki, Ajah, Ikorodu)", days: "2-3 business days", cost: 2500, freeAbove: 25000 },
-  { zone: "Abuja", days: "3-4 business days", cost: 3500, freeAbove: 30000 },
-  { zone: "Port Harcourt, Ibadan, Benin", days: "4-5 business days", cost: 4000, freeAbove: 35000 },
-  { zone: "Other Major Cities", days: "5-7 business days", cost: 5000, freeAbove: 40000 },
+  { zone: "Lagos Island & Victoria Island", days: "1-2 business days", cost: 130, freeAbove: 1300 },
+  { zone: "Lagos Mainland (Ikeja, Surulere, Yaba)", days: "2-3 business days", cost: 170, freeAbove: 1700 },
+  { zone: "Lagos Extended (Lekki, Ajah, Ikorodu)", days: "2-3 business days", cost: 210, freeAbove: 2100 },
+  { zone: "Abuja", days: "3-4 business days", cost: 300, freeAbove: 2600 },
+  { zone: "Port Harcourt, Ibadan, Benin", days: "4-5 business days", cost: 340, freeAbove: 3000 },
+  { zone: "Other Major Cities", days: "5-7 business days", cost: 430, freeAbove: 3400 },
 ];

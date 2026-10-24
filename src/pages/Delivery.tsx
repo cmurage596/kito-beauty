@@ -4,7 +4,7 @@ import { MapPin, Clock, Truck, CheckCircle } from 'lucide-react';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { pickupLocations, deliveryZones } from '@/data/products';
-import { formatNaira } from '@/lib/money';
+import { formatPrice } from '@/lib/money';
 
 
 export default function Delivery() {
@@ -67,12 +67,12 @@ export default function Delivery() {
                     </div>
                     <div className="flex items-center gap-3">
                       <Truck className="w-5 h-5 text-primary" aria-hidden="true" />
-                      <span className="text-sm">Standard: {formatNaira(zone.cost)}</span>
+                      <span className="text-sm">Standard: {formatPrice(zone.cost)}</span>
                     </div>
                     <div className="flex items-center gap-3">
                       <CheckCircle className="w-5 h-5 text-primary" aria-hidden="true" />
                       <span className="text-sm text-primary font-medium">
-                        Free above {formatNaira(zone.freeAbove)}
+                        Free above {formatPrice(zone.freeAbove)}
                       </span>
                     </div>
                   </div>

@@ -53,7 +53,7 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
               </span>
             )}
             {product.isOnSale && (
-              <span className="px-2 py-1 bg-rose-dark text-primary-foreground text-xs font-medium rounded-full">
+              <span className="px-2 py-1 bg-leaf-dark text-primary-foreground text-xs font-medium rounded-full">
                 Sale
               </span>
             )}

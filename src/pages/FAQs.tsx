@@ -105,8 +105,8 @@ export default function FAQs() {
   return (
     <>
       <Helmet>
-        <title>Frequently Asked Questions | Annmed Surgicare Supplies</title>
-        <meta name="description" content="Find answers to common questions about orders, shipping, products, returns, and payment at Annmed Surgicare Supplies." />
+        <title>Frequently Asked Questions | Kito Beauty</title>
+        <meta name="description" content="Find answers to common questions about orders, shipping, products, returns, and payment at Kito Beauty." />
       </Helmet>
 
       <Navbar />

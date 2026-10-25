@@ -64,13 +64,13 @@ export function Navbar() {
         <nav className="container-wide" aria-label="Main">
           <div className="flex items-center justify-between h-16 md:h-20">
             {/* Logo */}
-            <Link to="/" className="flex items-center space-x-2" aria-label="Annmed Surgicare Supplies, home">
+            <Link to="/" className="flex items-center space-x-2" aria-label="Kito Beauty, home">
               <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center" aria-hidden="true">
-                <span className="text-primary-foreground font-display font-bold text-lg">A</span>
+                <span className="text-primary-foreground font-display font-bold text-lg">K</span>
               </div>
               <div className="hidden sm:block" aria-hidden="true">
-                <span className="font-display text-xl font-semibold text-foreground">Annmed</span>
-                <span className="block text-xs text-muted-foreground -mt-1">Surgicare Supplies</span>
+                <span className="font-display text-xl font-semibold text-foreground">Kito Beauty</span>
+                <span className="block text-xs text-muted-foreground -mt-1">Genuine skincare</span>
               </div>
             </Link>
 

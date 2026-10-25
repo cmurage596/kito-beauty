@@ -12,7 +12,7 @@ export default function Delivery() {
   return (
     <>
       <Helmet>
-        <title>Delivery | Annmed Surgicare Supplies</title>
+        <title>Delivery | Kito Beauty</title>
         <meta name="description" content="Free delivery within Nairobi CBD, and collection from any Pickup Mtaani agent across Kenya." />
       </Helmet>
 

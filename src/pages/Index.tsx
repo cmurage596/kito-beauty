@@ -11,7 +11,7 @@ const Index = () => {
   return (
     <>
       <Helmet>
-        <title>Annmed Surgicare Supplies | Premium Skincare & Cosmetics</title>
+        <title>Kito Beauty | Genuine Skincare in Kenya</title>
         <meta name="description" content="Discover authentic skincare and cosmetics from CeraVe, The Ordinary, La Roche-Posay & more. Free delivery in Nairobi CBD and Pickup Mtaani countrywide. 100% genuine products guaranteed." />
       </Helmet>
       

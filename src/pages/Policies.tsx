@@ -7,7 +7,7 @@ export default function Policies() {
   return (
     <>
       <Helmet>
-        <title>Policies | Annmed Surgicare Supplies</title>
+        <title>Policies | Kito Beauty</title>
         <meta name="description" content="Read our privacy policy, terms of service, and return policy. We're committed to transparency and protecting your rights." />
       </Helmet>
 
@@ -48,7 +48,7 @@ export default function Policies() {
               <h2 className="heading-lg mb-6">Privacy Policy</h2>
               <div className="prose max-w-none text-muted-foreground space-y-4">
                 <p>
-                  At Annmed Surgicare Supplies, we take your privacy seriously. This policy describes how we collect, 
+                  At Kito Beauty, we take your privacy seriously. This policy describes how we collect, 
                   use, and protect your personal information.
                 </p>
                 <h3 className="text-lg font-semibold text-foreground mt-6">Information We Collect</h3>

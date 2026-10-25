@@ -21,7 +21,7 @@ export default function Contact() {
     e.preventDefault();
     openWhatsApp(
       [
-        'Hello Annmed,',
+        'Hello Kito Beauty,',
         '',
         `Name: ${formData.name}`,
         `Email: ${formData.email}`,
@@ -36,8 +36,8 @@ export default function Contact() {
   return (
     <>
       <Helmet>
-        <title>Contact Us | Annmed Surgicare Supplies</title>
-        <meta name="description" content="Get in touch with Annmed Surgicare Supplies. Our customer support team is here to help with your skincare questions and orders." />
+        <title>Contact Us | Kito Beauty</title>
+        <meta name="description" content="Get in touch with Kito Beauty. Our customer support team is here to help with your skincare questions and orders." />
       </Helmet>
 
       <Navbar />

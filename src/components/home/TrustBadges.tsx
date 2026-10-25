@@ -36,7 +36,7 @@ const features = [
 
 export function TrustBadges() {
   return (
-    <section className="py-12 bg-teal-light border-y border-border">
+    <section className="py-12 bg-leaf-light border-y border-border">
       <div className="container-wide">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
           {features.map((feature, index) => (

@@ -8,7 +8,7 @@ const NotFound = () => {
   return (
     <>
       <Helmet>
-        <title>Page Not Found | Annmed Surgicare Supplies</title>
+        <title>Page Not Found | Kito Beauty</title>
         <meta name="robots" content="noindex" />
       </Helmet>
       <Navbar />

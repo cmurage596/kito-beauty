@@ -42,7 +42,7 @@ export function Footer() {
               <p className="text-background/80">Chat with us on WhatsApp for product advice, order updates and offers.</p>
             </div>
             <Button asChild className="bg-primary hover:bg-primary/90 text-primary-foreground">
-              <a href={whatsappUrl('Hello Annmed, I have a question.')} target="_blank" rel="noopener noreferrer">
+              <a href={whatsappUrl('Hello Kito Beauty, I have a question.')} target="_blank" rel="noopener noreferrer">
                 <MessageCircle className="w-4 h-4" aria-hidden="true" />
                 Chat on WhatsApp
               </a>
@@ -58,7 +58,7 @@ export function Footer() {
           <div className="col-span-2 md:col-span-3 lg:col-span-2">
             <Link to="/" className="flex items-center space-x-2 mb-4" aria-label={`${site.name}, home`}>
               <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center" aria-hidden="true">
-                <span className="text-primary-foreground font-display font-bold text-lg">A</span>
+                <span className="text-primary-foreground font-display font-bold text-lg">K</span>
               </div>
               <div aria-hidden="true">
                 <span className="font-display text-xl font-semibold">{site.shortName}</span>
@@ -96,7 +96,7 @@ export function Footer() {
               ))}
               <li>
                 <a
-                  href={whatsappUrl("Hello Annmed, I'd like an update on my order.")}
+                  href={whatsappUrl("Hello Kito Beauty, I'd like an update on my order.")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={linkClass}

@@ -235,7 +235,7 @@ export default function Shop() {
   return (
     <>
       <Helmet>
-        <title>{`${heading} | Shop Skincare & Cosmetics | Annmed Surgicare Supplies`}</title>
+        <title>{`${heading} | Shop Skincare & Cosmetics | Kito Beauty`}</title>
         <meta name="description" content="Browse authentic skincare and cosmetics. Filter by brand, skin concern, category or price, and order on WhatsApp." />
       </Helmet>
 

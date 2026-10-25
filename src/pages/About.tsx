@@ -38,8 +38,8 @@ export default function About() {
   return (
     <>
       <Helmet>
-        <title>About Us | Annmed Surgicare Supplies</title>
-        <meta name="description" content="Learn about Annmed Surgicare Supplies - your trusted destination for authentic skincare and cosmetics. Our mission is to make premium skincare accessible to everyone." />
+        <title>About Us | Kito Beauty</title>
+        <meta name="description" content="Learn about Kito Beauty - your trusted destination for authentic skincare and cosmetics. Our mission is to make premium skincare accessible to everyone." />
       </Helmet>
 
       <Navbar />
@@ -69,7 +69,7 @@ export default function About() {
               transition={{ delay: 0.2 }}
               className="body-lg text-muted-foreground max-w-2xl mx-auto mt-6"
             >
-              Annmed Surgicare Supplies was founded with a simple mission: to bring authentic, 
+              Kito Beauty was founded with a simple mission: to bring authentic, 
               quality skincare and cosmetics to customers who deserve nothing but the best.
             </motion.p>
           </div>
@@ -139,7 +139,7 @@ export default function About() {
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <div className="absolute -bottom-6 -right-6 w-48 h-48 bg-teal-light rounded-2xl -z-10" />
+                <div className="absolute -bottom-6 -right-6 w-48 h-48 bg-leaf-light rounded-2xl -z-10" />
               </motion.div>
             </div>
           </div>
@@ -200,13 +200,13 @@ export default function About() {
                 className="order-2 md:order-1"
               >
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="bg-teal-light rounded-xl p-6">
+                  <div className="bg-leaf-light rounded-xl p-6">
                     <Truck className="w-8 h-8 text-primary mb-3" />
                     <h4 className="font-medium mb-1">Fast Delivery</h4>
                     <p className="text-sm text-muted-foreground">1-5 business days</p>
                   </div>
-                  <div className="bg-rose-light rounded-xl p-6">
-                    <Globe className="w-8 h-8 text-rose mb-3" />
+                  <div className="bg-nude-light rounded-xl p-6">
+                    <Globe className="w-8 h-8 text-gold-dark mb-3" />
                     <h4 className="font-medium mb-1">Nationwide</h4>
                     <p className="text-sm text-muted-foreground">All major cities</p>
                   </div>

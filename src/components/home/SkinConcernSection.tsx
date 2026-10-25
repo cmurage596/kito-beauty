@@ -46,7 +46,7 @@ export function SkinConcernSection() {
             >
               <Link
                 to={`/shop?concern=${concern.id}`}
-                className="group block bg-gradient-to-br from-teal-light to-background rounded-2xl p-6 text-center hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border border-border/50"
+                className="group block bg-gradient-to-br from-leaf-light to-background rounded-2xl p-6 text-center hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border border-border/50"
               >
                 <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-card flex items-center justify-center text-3xl shadow-md group-hover:shadow-lg transition-shadow">
                   {concern.icon}

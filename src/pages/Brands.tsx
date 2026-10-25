@@ -9,7 +9,7 @@ export default function Brands() {
   return (
     <>
       <Helmet>
-        <title>Shop by Brand | Annmed Surgicare Supplies</title>
+        <title>Shop by Brand | Kito Beauty</title>
         <meta name="description" content="Explore our curated collection of trusted skincare brands including CeraVe, The Ordinary, La Roche-Posay, Neutrogena, and more." />
       </Helmet>
 

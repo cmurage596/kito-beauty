@@ -30,7 +30,7 @@ export default function Cart() {
       return;
     }
     const lines = [
-      'Hello Annmed, I would like to order:',
+      'Hello Kito Beauty, I would like to order:',
       '',
       ...items.map(
         (item, i) =>
@@ -51,7 +51,7 @@ export default function Cart() {
     return (
       <>
         <Helmet>
-          <title>Your Cart | Annmed Surgicare Supplies</title>
+          <title>Your Cart | Kito Beauty</title>
         </Helmet>
         <Navbar />
         <main id="main" className="min-h-screen flex items-center justify-center bg-background px-4">
@@ -75,7 +75,7 @@ export default function Cart() {
   return (
     <>
       <Helmet>
-        <title>{`Your Cart (${items.length}) | Annmed Surgicare Supplies`}</title>
+        <title>{`Your Cart (${items.length}) | Kito Beauty`}</title>
       </Helmet>
 
       <Navbar />

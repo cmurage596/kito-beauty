@@ -1,7 +1,7 @@
-# Annmed Surgicare Supplies — online store
+# Kito Beauty — online store
 
 Storefront for authentic skincare and cosmetics. Shoppers browse the catalogue, add items to a cart,
-and send their order to Annmed on WhatsApp, where availability, delivery and payment are confirmed.
+and send their order to Kito Beauty on WhatsApp, where availability, delivery and payment are confirmed.
 
 Built with Vite, React, TypeScript, Tailwind CSS and React Router. Hosted on Vercel.
 

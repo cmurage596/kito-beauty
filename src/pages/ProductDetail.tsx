@@ -34,7 +34,7 @@ export default function ProductDetail() {
     return (
       <>
         <Helmet>
-          <title>Product Not Found | Annmed Surgicare Supplies</title>
+          <title>Product Not Found | Kito Beauty</title>
           <meta name="robots" content="noindex" />
         </Helmet>
         <Navbar />
@@ -69,7 +69,7 @@ export default function ProductDetail() {
   return (
     <>
       <Helmet>
-        <title>{`${product.name} by ${product.brand} | Annmed Surgicare Supplies`}</title>
+        <title>{`${product.name} by ${product.brand} | Kito Beauty`}</title>
         <meta name="description" content={product.description} />
         <meta property="og:title" content={`${product.name} by ${product.brand}`} />
         <meta property="og:description" content={product.description} />
@@ -134,7 +134,7 @@ export default function ProductDetail() {
                     </span>
                   )}
                   {product.isOnSale && discount > 0 && (
-                    <span className="px-3 py-1.5 bg-rose-dark text-primary-foreground text-sm font-medium rounded-full">
+                    <span className="px-3 py-1.5 bg-leaf-dark text-primary-foreground text-sm font-medium rounded-full">
                       {discount}% Off
                     </span>
                   )}
@@ -207,7 +207,7 @@ export default function ProductDetail() {
                 )}
 
                 {/* Trust Badges */}
-                <div className="grid grid-cols-3 gap-4 p-4 bg-teal-light rounded-xl mb-8">
+                <div className="grid grid-cols-3 gap-4 p-4 bg-leaf-light rounded-xl mb-8">
                   <div className="text-center">
                     <Shield className="w-6 h-6 mx-auto mb-2 text-primary" aria-hidden="true" />
                     <p className="text-xs font-medium">100% Authentic</p>

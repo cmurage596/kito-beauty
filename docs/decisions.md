@@ -1,0 +1,27 @@
+# Decision log
+
+Lasting decisions about Kito Beauty, newest last. "Owner" means the store owner decided; "Recommended" means Claude proposed it and the owner accepted. Details of each day are in `docs/history/`.
+
+| # | Date | Decision | Why / notes | By |
+|---|---|---|---|---|
+| D-001 | 2026-10-21 | Leave Lovable; host on the owner's own Vercel team (`chukkymurages-projects`). | Owner wants control of hosting. Vercel Hobby is non-commercial: move to Pro before real orders. | Owner |
+| D-002 | 2026-10-21 | New private GitHub repo on `cmurage596`; the old Lovable-synced repo (another account) is left alone. | Clean start; the Lovable export (ZIP of 9 Dec 2025) was confirmed by the owner on 24 Oct to be the latest code. | Owner |
+| D-003 | 2026-10-21 | Keep the Vite + React single-page app for now; decide the backend in Phase 2. | Fastest safe launch. The design panel recommends keeping the SPA and adding Vercel Functions + Supabase + a hosted payment checkout (see `archive/2026-10-21-full-review.md`), but it predates the move to Kenya. | Recommended |
+| D-004 | 2026-10-21 | Until payments exist, checkout sends a pre-filled WhatsApp order; the store confirms availability, delivery and payment by hand. | The Lovable checkout faked "Order placed". WhatsApp is honest, works today, and manual confirmation means a browser can't change prices. | Owner |
+| D-005 | 2026-10-21 | Honesty rules: no fabricated ratings, review counts, customer counts, urgency or unconfirmed claims; counts derive from the real catalogue. | The Lovable draft invented all of these; consumer-protection and trust risk. | Recommended |
+| D-006 | 2026-10-21 | Easy or mechanical subtasks (verifiers, greps, checks) go to Sonnet; Opus keeps design and judgment work. | Owner asked to match model cost to difficulty. | Owner |
+| D-007 | 2026-10-24 | WhatsApp and phone: 0715 913 075 (+254 715 913 075), a testing number. | Owner's instruction while testing. | Owner |
+| D-008 | 2026-10-24 | Currency KES, prices in whole shillings; USD and EUR to be added later through `formatPrice`. | Owner. The sample prices were converted from the Lovable naira test values (about 0.085 KES per naira) — they are test prices. | Owner |
+| D-009 | 2026-10-24 | Customer login, saved sessions and order history come after the landing page is right. | Owner's order of work. Needs the Phase 2 backend. | Owner |
+| D-010 | 2026-10-24 | Delivery: free within Nairobi CBD; Pickup Mtaani agents anywhere in Kenya, with the agent fee confirmed on WhatsApp. | Owner. Pickup Mtaani's published rates were old and inconsistent, so no fee is hard-coded. | Owner |
+| D-011 | 2026-10-24 | Keep the old Lovable project online "as history". | Owner's note on board task KB-02. It still shows the old Annmed site with the fake checkout. | Owner |
+| D-012 | 2026-10-25 | Store name: **Kito Beauty** (replacing Annmed Surgicare Supplies). | Owner chose it from the brainstorm (`archive/2026-10-24-name-brainstorm.md`). Before investing: claim social handles, check the .co.ke, run a KIPI trademark search (similar: KIKO Milano; US "KITU" cosmetics mark) — board KB-46. | Owner |
+| D-013 | 2026-10-25 | Contact email ckmurage44@outlook.com, temporary until a store domain exists. | Owner. It is public on the site, so expect spam. | Owner |
+| D-014 | 2026-10-25 | Palette: gold, leaf green, white and nude, sampled from the owner's reference photo; keep Playfair Display + DM Sans. | Owner asked for the photo's colours. Gold is decorative only, for contrast. | Owner |
+| D-015 | 2026-10-25 | Logo: a B inside a bigger K, built from Playfair Display outlines. | Owner's brief. Playfair is under the SIL Open Font License, which allows logo use. | Owner |
+| D-016 | 2026-10-25 | Hero photo: the owner-chosen Unsplash flatlay `g6q3lFAe3kA` by ibnu ihza, self-hosted, credited in the footer. | No people and no brands, so the lowest legal risk; Unsplash License allows commercial use. | Owner |
+| D-017 | 2026-10-25 | Image policy: self-hosted only with the licence recorded; no identifiable people without a signed release; never other brands' products or logos; product photos are the owner's own photos of the real stock (placeholders until then). | The live site's stock photos showed other brands' products under our product names, and two had vanished from Unsplash. Kenyan courts have awarded damages for unauthorised use of a person's image (KTDA KSh 1.5M; Machakos University KSh 700k). | Recommended |
+| D-018 | 2026-10-25 | Slogan: "Trust what you put on your skin." with "Genuine skincare, delivered across Kenya." | Owner liked the plain, factual line; the emotional headline sits above it. | Owner |
+| D-019 | 2026-10-25 | Build with parallel Sonnet agents supervised by Opus; every redesign goes to a Vercel preview link for the owner before production. | Owner asked for Sonnet agents with Opus as supervisor. | Owner |
+| D-020 | 2026-10-25 | Rename everywhere: Vercel project `kito-beauty` + `kito-beauty.vercel.app`, GitHub `cmurage596/kito-beauty`, package name, storage keys, progress board (task codes `KB-`). | Owner: "change the name to Kito Beauty everywhere". | Owner |
+| D-021 | 2026-10-25 | Keep a project archive in the repo: `CLAUDE.md`, `docs/history/`, `docs/decisions.md`, `docs/archive/`. | Owner wants agents to find information from days ago. The app's transcript search didn't reach earlier work done outside these sessions. | Owner |

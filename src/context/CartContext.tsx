@@ -18,7 +18,7 @@ interface CartContextType {
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
-const STORAGE_KEY = 'annmed-cart-v1';
+const STORAGE_KEY = 'kito-cart-v1';
 const MAX_QUANTITY = 99;
 
 // Only product IDs and quantities are stored; product details and prices always

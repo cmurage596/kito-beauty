@@ -8,7 +8,7 @@ export const site = {
   slogan: "Trust what you put on your skin.",
   subSlogan: "Genuine skincare, delivered across Kenya.",
   // Absolute URL used for social previews; update when the custom domain is live.
-  siteUrl: "https://annmed-store.vercel.app",
+  siteUrl: "https://kito-beauty.vercel.app",
   ogImage: "/og-image.jpg",
   phoneDisplay: "0715 913 075",
   phoneE164: "+254715913075",

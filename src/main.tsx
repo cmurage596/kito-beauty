@@ -14,7 +14,7 @@ import "./index.css";
 // After a new deploy, an open tab may request page files that no longer exist.
 // Reload once to pick up the new version instead of showing a broken page.
 window.addEventListener("vite:preloadError", (event) => {
-  const key = "annmed-reloaded-after-deploy";
+  const key = "kito-reloaded-after-deploy";
   if (sessionStorage.getItem(key)) return;
   event.preventDefault();
   sessionStorage.setItem(key, "1");

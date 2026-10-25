@@ -6,7 +6,12 @@ export interface Product {
   price: number;
   /** Whole units of site.currency; set when the product is on sale. */
   originalPrice?: number;
-  image: string;
+  /**
+   * Self-hosted photo of the real product, e.g. "/images/products/cerave-hydrating-cleanser.webp"
+   * (a file under public/). Leave it out until the stock has been photographed: ProductImage then
+   * shows a designed placeholder. Never point it at another brand's pack shot or a stock photo.
+   */
+  image?: string;
   category: string;
   skinConcern: string[];
   description: string;
@@ -30,23 +35,23 @@ export function brandSlug(brandName: string): string {
 }
 
 const brandList = [
-  { id: "cerave", name: "CeraVe", description: "Developed with dermatologists" },
-  { id: "garnier", name: "Garnier", description: "Natural beauty solutions" },
-  { id: "nivea", name: "Nivea", description: "Trusted skincare since 1911" },
-  { id: "la-roche-posay", name: "La Roche-Posay", description: "Dermatologist recommended" },
-  { id: "neutrogena", name: "Neutrogena", description: "The #1 dermatologist brand" },
-  { id: "the-ordinary", name: "The Ordinary", description: "Clinical formulations with integrity" },
-  { id: "simple", name: "Simple", description: "Kind to skin" },
+  { id: "cerave", name: "CeraVe", description: "Ceramide care for the skin barrier" },
+  { id: "garnier", name: "Garnier", description: "Everyday skincare" },
+  { id: "nivea", name: "Nivea", description: "Classic moisturising care" },
+  { id: "la-roche-posay", name: "La Roche-Posay", description: "Care for sensitive skin" },
+  { id: "neutrogena", name: "Neutrogena", description: "Hydration and clear-skin care" },
+  { id: "the-ordinary", name: "The Ordinary", description: "Targeted single-ingredient formulas" },
+  { id: "simple", name: "Simple", description: "Gentle basics for sensitive skin" },
   { id: "cetaphil", name: "Cetaphil", description: "Gentle skincare for sensitive skin" },
 ];
 
 export const skinConcerns = [
-  { id: "acne", name: "Acne & Blemishes", icon: "🔴", description: "Clear breakouts & prevent future ones" },
-  { id: "dryness", name: "Dryness & Dehydration", icon: "💧", description: "Restore moisture & comfort" },
-  { id: "sensitivity", name: "Sensitivity & Redness", icon: "🌸", description: "Calm & soothe irritated skin" },
-  { id: "aging", name: "Anti-Aging", icon: "✨", description: "Reduce fine lines & wrinkles" },
-  { id: "hyperpigmentation", name: "Dark Spots & Uneven Tone", icon: "🌟", description: "Brighten & even skin tone" },
-  { id: "oily", name: "Oily & Pores", icon: "🪷", description: "Control shine & minimize pores" },
+  { id: "acne", name: "Acne & Blemishes", icon: "🔴", description: "For breakout-prone skin" },
+  { id: "dryness", name: "Dryness & Dehydration", icon: "💧", description: "For skin that feels tight or dry" },
+  { id: "sensitivity", name: "Sensitivity & Redness", icon: "🌸", description: "For skin that reacts easily" },
+  { id: "aging", name: "Anti-Aging", icon: "✨", description: "For fine lines and firmness" },
+  { id: "hyperpigmentation", name: "Dark Spots & Uneven Tone", icon: "🌟", description: "For dark spots and uneven tone" },
+  { id: "oily", name: "Oily & Pores", icon: "🪷", description: "For shine and visible pores" },
 ];
 
 const categoryList = [
@@ -66,7 +71,6 @@ export const products: Product[] = [
     name: "Hydrating Facial Cleanser",
     brand: "CeraVe",
     price: 1270,
-    image: "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&h=400&fit=crop",
     category: "cleansers",
     skinConcern: ["dryness", "sensitivity"],
     description: "A gentle, hydrating cleanser that removes dirt and makeup while helping to restore the skin's protective barrier.",
@@ -80,7 +84,6 @@ export const products: Product[] = [
     name: "Niacinamide 10% + Zinc 1%",
     brand: "The Ordinary",
     price: 500,
-    image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&h=400&fit=crop",
     category: "serums",
     skinConcern: ["acne", "oily"],
     description: "A high-strength vitamin and mineral formula to reduce the appearance of blemishes and congestion.",
@@ -95,7 +98,6 @@ export const products: Product[] = [
     brand: "La Roche-Posay",
     price: 1570,
     originalPrice: 1870,
-    image: "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=400&h=400&fit=crop",
     category: "moisturizers",
     skinConcern: ["acne", "oily"],
     description: "Triple-action moisturizer that targets blemishes, marks, and blackheads.",
@@ -107,7 +109,6 @@ export const products: Product[] = [
     name: "Micellar Cleansing Water",
     brand: "Garnier",
     price: 760,
-    image: "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=400&h=400&fit=crop",
     category: "cleansers",
     skinConcern: ["sensitivity", "dryness"],
     description: "All-in-1 cleanser and makeup remover that's gentle on skin.",
@@ -118,7 +119,6 @@ export const products: Product[] = [
     name: "Hydro Boost Water Gel",
     brand: "Neutrogena",
     price: 1440,
-    image: "https://images.unsplash.com/photo-1570194065650-d99fb4b38b15?w=400&h=400&fit=crop",
     category: "moisturizers",
     skinConcern: ["dryness"],
     description: "Oil-free water gel moisturizer with hyaluronic acid for 48-hour hydration.",
@@ -130,7 +130,6 @@ export const products: Product[] = [
     name: "Gentle Skin Cleanser",
     brand: "Cetaphil",
     price: 1060,
-    image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=400&h=400&fit=crop",
     category: "cleansers",
     skinConcern: ["sensitivity", "dryness"],
     description: "Mild, soap-free cleanser ideal for sensitive skin.",
@@ -142,7 +141,6 @@ export const products: Product[] = [
     name: "Hyaluronic Acid 2% + B5",
     brand: "The Ordinary",
     price: 580,
-    image: "https://images.unsplash.com/photo-1617897903246-719242758050?w=400&h=400&fit=crop",
     category: "serums",
     skinConcern: ["dryness", "aging"],
     description: "Multi-depth hydration serum with low, medium, and high molecular weight HA.",
@@ -153,7 +151,6 @@ export const products: Product[] = [
     name: "Creme Soft Moisturiser",
     brand: "Nivea",
     price: 590,
-    image: "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=400&h=400&fit=crop",
     category: "moisturizers",
     skinConcern: ["dryness"],
     description: "Rich moisturizing cream with almond oil and vitamin E.",
@@ -164,7 +161,6 @@ export const products: Product[] = [
     name: "Kind to Skin Hydrating Light Moisturiser",
     brand: "Simple",
     price: 680,
-    image: "https://images.unsplash.com/photo-1631729371254-42c2892f0e6e?w=400&h=400&fit=crop",
     category: "moisturizers",
     skinConcern: ["sensitivity"],
     description: "Lightweight moisturizer with no artificial perfume or color.",
@@ -175,7 +171,6 @@ export const products: Product[] = [
     name: "Anthelios UVMune 400 SPF50+",
     brand: "La Roche-Posay",
     price: 1690,
-    image: "https://images.unsplash.com/photo-1556227834-09f1de7a7d14?w=400&h=400&fit=crop",
     category: "sunscreen",
     skinConcern: ["aging", "hyperpigmentation"],
     description: "Ultra-protection fluid with breakthrough UVA filter technology.",
@@ -188,7 +183,6 @@ export const products: Product[] = [
     name: "Alpha Arbutin 2% + HA",
     brand: "The Ordinary",
     price: 760,
-    image: "https://images.unsplash.com/photo-1600428877878-1a0ff561571c?w=400&h=400&fit=crop",
     category: "serums",
     skinConcern: ["hyperpigmentation"],
     description: "Reduces the appearance of spots and hyperpigmentation.",
@@ -199,7 +193,6 @@ export const products: Product[] = [
     name: "PM Facial Moisturizing Lotion",
     brand: "CeraVe",
     price: 1360,
-    image: "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=400&h=400&fit=crop",
     category: "moisturizers",
     skinConcern: ["dryness", "sensitivity"],
     description: "Lightweight night moisturizer with niacinamide and essential ceramides.",

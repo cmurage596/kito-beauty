@@ -1,7 +1,7 @@
 import { Helmet } from 'react-helmet-async';
-import { motion } from 'framer-motion';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { Reveal } from '@/components/motion/Reveal';
 
 export default function Policies() {
   return (
@@ -17,34 +17,20 @@ export default function Policies() {
         {/* Hero */}
         <section className="bg-secondary py-16 md:py-24">
           <div className="container-wide text-center">
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="heading-xl"
-            >
+            <Reveal as="h1" onMount className="heading-xl">
               Our Policies
-            </motion.h1>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="body-lg text-muted-foreground max-w-2xl mx-auto mt-4"
-            >
+            </Reveal>
+            <Reveal as="p" onMount delay={0.08} className="body-lg text-muted-foreground max-w-2xl mx-auto mt-4">
               Transparency and trust are at the core of everything we do
-            </motion.p>
+            </Reveal>
           </div>
         </section>
 
         <section className="section-padding">
           <div className="container-narrow">
             {/* Privacy Policy */}
-            <motion.div
-              id="privacy"
-                            initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="scroll-mt-24 mb-16"
-            >
+            {/* These blocks are long, so they start as soon as a tenth of them is on screen. */}
+            <Reveal id="privacy" amount={0.1} className="scroll-mt-24 mb-16">
               <h2 className="heading-lg mb-6">Privacy Policy</h2>
               <div className="prose max-w-none text-muted-foreground space-y-4">
                 <p>
@@ -53,8 +39,10 @@ export default function Policies() {
                 </p>
                 <h3 className="text-lg font-semibold text-foreground mt-6">Information We Collect</h3>
                 <p>
-                  We collect information you provide directly, including your name, email address, phone number, 
-                  delivery address, and payment information when you make a purchase.
+                  When you order or contact us, we receive the details you send us on WhatsApp or through the
+                  contact form, such as your name, phone number, email address, delivery location and the products
+                  you order. Our website does not ask for payment details, and your cart is saved only in your own
+                  browser.
                 </p>
                 <h3 className="text-lg font-semibold text-foreground mt-6">How We Use Your Information</h3>
                 <ul className="list-disc pl-6 space-y-2">
@@ -65,20 +53,15 @@ export default function Policies() {
                 </ul>
                 <h3 className="text-lg font-semibold text-foreground mt-6">Data Protection</h3>
                 <p>
-                  We implement industry-standard security measures to protect your personal information. 
-                  Your data is encrypted in transit and at rest, and we never sell your information to third parties.
+                  Our website uses a secure (HTTPS) connection. Messages you send us on WhatsApp are handled by
+                  WhatsApp. We only use your details to handle your orders and questions, and we never sell your
+                  information to third parties.
                 </p>
               </div>
-            </motion.div>
+            </Reveal>
 
             {/* Terms of Service */}
-            <motion.div
-              id="terms"
-                            initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="scroll-mt-24 mb-16"
-            >
+            <Reveal id="terms" amount={0.1} className="scroll-mt-24 mb-16">
               <h2 className="heading-lg mb-6">Terms of Service</h2>
               <div className="prose max-w-none text-muted-foreground space-y-4">
                 <p>
@@ -92,8 +75,8 @@ export default function Policies() {
                 </p>
                 <h3 className="text-lg font-semibold text-foreground mt-6">Product Authenticity</h3>
                 <p>
-                  All products sold are 100% authentic and sourced from authorized distributors. 
-                  We guarantee the authenticity of every item we sell.
+                  Every product we sell is 100% genuine. If you have any doubt about a product you bought from
+                  us, contact us on WhatsApp.
                 </p>
                 <h3 className="text-lg font-semibold text-foreground mt-6">Liability</h3>
                 <p>
@@ -101,16 +84,10 @@ export default function Policies() {
                   before using new skincare products and consult a dermatologist if you have concerns.
                 </p>
               </div>
-            </motion.div>
+            </Reveal>
 
             {/* Returns Policy */}
-            <motion.div
-              id="returns"
-              className="scroll-mt-24"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
+            <Reveal id="returns" amount={0.1} className="scroll-mt-24">
               <h2 className="heading-lg mb-6">Returns & Refunds Policy</h2>
               <div className="prose max-w-none text-muted-foreground space-y-4">
                 <h3 className="text-lg font-semibold text-foreground">Return Eligibility</h3>
@@ -142,7 +119,7 @@ export default function Policies() {
                   We'll arrange a replacement or full refund at no additional cost.
                 </p>
               </div>
-            </motion.div>
+            </Reveal>
           </div>
         </section>
       </main>

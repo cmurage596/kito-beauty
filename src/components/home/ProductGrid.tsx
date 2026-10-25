@@ -1,7 +1,9 @@
-import { motion } from 'framer-motion';
+import { useId } from 'react';
 import { products as allProducts, Product } from '@/data/products';
 import { ProductCard } from '@/components/products/ProductCard';
+import { Reveal } from '@/components/motion/Reveal';
 import { Button } from '@/components/ui/button';
+import { PRESS } from '@/lib/motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 
@@ -16,17 +18,18 @@ interface ProductGridProps {
   products?: Product[];
 }
 
-export function ProductGrid({ 
-  title, 
-  subtitle, 
-  description, 
-  filter, 
+export function ProductGrid({
+  title,
+  subtitle,
+  description,
+  filter,
   limit = 8,
   showViewAll = true,
   products,
 }: ProductGridProps) {
+  const headingId = useId();
   let filteredProducts = products ?? allProducts;
-  
+
   if (filter === 'bestsellers') {
     filteredProducts = filteredProducts.filter(p => p.isBestSeller);
   } else if (filter === 'new') {
@@ -37,62 +40,46 @@ export function ProductGrid({
 
   const displayProducts = filteredProducts.slice(0, limit);
 
+  // Nothing to show (for example no product is on sale right now): leave the section out entirely.
+  if (displayProducts.length === 0) return null;
+
   return (
-    <section className="section-padding">
+    <section aria-labelledby={headingId} className="section-padding">
       <div className="container-wide">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        {/* The heading block arrives as one piece, button included, so the button is never on its own. */}
+        <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
             {subtitle && (
-              <motion.span
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="text-sm font-medium text-primary uppercase tracking-wider"
-              >
+              <span className="text-sm font-medium text-primary uppercase tracking-wider">
                 {subtitle}
-              </motion.span>
+              </span>
             )}
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="heading-lg mt-2"
-            >
+            <h2 id={headingId} className="heading-lg mt-2">
               {title}
-            </motion.h2>
+            </h2>
             {description && (
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.2 }}
-                className="body-md text-muted-foreground mt-2 max-w-xl"
-              >
+              <p className="body-md text-muted-foreground mt-2 max-w-xl">
                 {description}
-              </motion.p>
+              </p>
             )}
           </div>
-          
+
           {showViewAll && (
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
-              <Button asChild variant="outline" className="group">
+            <div>
+              <Button asChild variant="outline" className={`group h-11 ${PRESS}`}>
                 <Link to={`/shop${filter ? `?filter=${filter}` : ''}`}>
                   View All
                   <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                 </Link>
               </Button>
-            </motion.div>
+            </div>
           )}
-        </div>
+        </Reveal>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+        {/* 2 columns until lg: with 4 products, a 3-column tablet grid would leave one card alone on the second row. */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
           {displayProducts.map((product, index) => (
-            <ProductCard key={product.id} product={product} index={index} />
+            <ProductCard key={product.id} product={product} index={index} cols={4} />
           ))}
         </div>
       </div>

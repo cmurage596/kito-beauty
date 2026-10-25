@@ -1,10 +1,10 @@
 import { useState, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { motion } from 'framer-motion';
 import { Filter, X, Grid3X3, LayoutGrid } from 'lucide-react';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { Reveal } from '@/components/motion/Reveal';
 import { ProductCard } from '@/components/products/ProductCard';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet';
@@ -245,13 +245,9 @@ export default function Shop() {
         {/* Header */}
         <div className="bg-secondary py-12">
           <div className="container-wide">
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="heading-lg text-center"
-            >
+            <Reveal as="h1" onMount className="heading-lg text-center">
               {heading}
-            </motion.h1>
+            </Reveal>
             <p className="body-md text-muted-foreground text-center mt-2" role="status" aria-live="polite">
               {filteredProducts.length} {filteredProducts.length === 1 ? 'product' : 'products'} available
             </p>
@@ -357,7 +353,7 @@ export default function Shop() {
                   gridCols === 3 ? "grid-cols-2 lg:grid-cols-3" : "grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
                 )}>
                   {filteredProducts.map((product, index) => (
-                    <ProductCard key={product.id} product={product} index={index} />
+                    <ProductCard key={product.id} product={product} index={index} cols={gridCols} />
                   ))}
                 </div>
               ) : (

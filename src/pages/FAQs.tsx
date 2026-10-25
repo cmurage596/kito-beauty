@@ -4,6 +4,8 @@ import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { Reveal } from '@/components/motion/Reveal';
+import { dur, ease } from '@/lib/motion';
 import { cn } from '@/lib/utils';
 
 const faqCategories = [
@@ -20,7 +22,7 @@ const faqCategories = [
       },
       {
         question: "Is there a minimum order amount?",
-        answer: "There's no minimum order amount. However, free delivery is available on orders above certain thresholds depending on your delivery zone."
+        answer: "There's no minimum order amount. Delivery within Nairobi CBD is free; for Pickup Mtaani orders we confirm the agent fee with you on WhatsApp."
       },
       {
         question: "Can I change my delivery details after ordering?",
@@ -33,19 +35,15 @@ const faqCategories = [
     faqs: [
       {
         question: "Are all products authentic?",
-        answer: "Yes, 100%. We source all products directly from authorized distributors and brand partners. Every product comes with an authenticity guarantee."
+        answer: "Yes. Every product we sell is genuine — never copies or imitations. If you're unsure about a product, ask us on WhatsApp before you buy."
       },
       {
         question: "How do I choose the right products for my skin?",
-        answer: "You can shop by skin concern on our website, or contact our skincare experts for personalized recommendations. We're happy to help you build a routine."
+        answer: "Shop by skin concern, try the routine finder on our home page, or message us on WhatsApp. We're happy to help you build a routine."
       },
       {
         question: "Do products come with expiry dates?",
-        answer: "Yes, all products display their expiry dates on the packaging. We ensure all products have at least 12 months of shelf life remaining at the time of sale."
-      },
-      {
-        question: "Are products stored properly?",
-        answer: "Absolutely. We maintain climate-controlled storage facilities to ensure product integrity. Products requiring refrigeration are shipped with cold packs."
+        answer: "Yes, expiry dates are printed on the packaging. If you'd like to know a product's expiry date before you order, ask us on WhatsApp."
       },
     ]
   },
@@ -75,15 +73,15 @@ const faqCategories = [
     faqs: [
       {
         question: "What payment methods do you accept?",
-        answer: "We accept bank transfers, debit/credit cards (Visa, Mastercard), and mobile money. Pay-on-delivery is available in select locations."
+        answer: "You don't pay on this website. When we confirm your order on WhatsApp, we'll confirm the payment options with you."
       },
       {
         question: "Is my payment information secure?",
-        answer: "Yes, we use industry-standard encryption and never store your card details. All payments are processed through secure payment gateways."
+        answer: "Our website never asks for payment details. We arrange payment with you directly on WhatsApp, and we will never ask for your card PIN or M-Pesa PIN."
       },
       {
         question: "Can I pay in installments?",
-        answer: "We're working on offering installment payment options. Currently, full payment is required at checkout."
+        answer: "Not at the moment. Payment is arranged in full when we confirm your order on WhatsApp."
       },
     ]
   },
@@ -115,35 +113,19 @@ export default function FAQs() {
         {/* Hero */}
         <section className="bg-secondary py-16 md:py-24">
           <div className="container-wide text-center">
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="heading-xl"
-            >
+            <Reveal as="h1" onMount className="heading-xl">
               Frequently Asked Questions
-            </motion.h1>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="body-lg text-muted-foreground max-w-2xl mx-auto mt-4"
-            >
+            </Reveal>
+            <Reveal as="p" onMount delay={0.08} className="body-lg text-muted-foreground max-w-2xl mx-auto mt-4">
               Find answers to common questions about our products and services
-            </motion.p>
+            </Reveal>
           </div>
         </section>
 
         <section className="section-padding">
           <div className="container-narrow">
             {faqCategories.map((category, catIndex) => (
-              <motion.div
-                key={category.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: catIndex * 0.1 }}
-                className="mb-12"
-              >
+              <Reveal key={category.name} index={catIndex} amount={0.1} className="mb-12">
                 <h2 className="heading-md mb-6">{category.name}</h2>
                 <div className="space-y-4">
                   {category.faqs.map((faq, faqIndex) => {
@@ -176,8 +158,9 @@ export default function FAQs() {
                             id={`faq-panel-${id}`}
                             role="region"
                             aria-labelledby={`faq-button-${id}`}
-                            initial={{ opacity: 0, height: 0 }}
-                            animate={{ opacity: 1, height: 'auto' }}
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ duration: dur.ui, ease: ease.out }}
                             className="px-6 pb-6"
                           >
                             <p className="text-muted-foreground">{faq.answer}</p>
@@ -187,7 +170,7 @@ export default function FAQs() {
                     );
                   })}
                 </div>
-              </motion.div>
+              </Reveal>
             ))}
           </div>
         </section>

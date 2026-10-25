@@ -1,13 +1,19 @@
 import { useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { motion } from 'framer-motion';
-import { ShoppingBag, Truck, Shield, RefreshCw, ChevronRight, Minus, Plus } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ShoppingBag, Truck, ShieldCheck, MapPin, ChevronRight, Minus, Plus } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { Button } from '@/components/ui/button';
+import { AddedLabel } from '@/components/motion/AddedLabel';
+import { Reveal } from '@/components/motion/Reveal';
+import { ProductImage } from '@/components/products/ProductImage';
+import { site } from '@/config/site';
 import { products, categories, skinConcerns, brandSlug } from '@/data/products';
 import { useCart } from '@/context/CartContext';
+import { useAddedFlash } from '@/hooks/useAddedFlash';
+import { ease, PRESS } from '@/lib/motion';
 import { formatPrice } from '@/lib/money';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
@@ -21,6 +27,8 @@ export default function ProductDetail() {
   const [quantity, setQuantity] = useState(1);
   const [activeTab, setActiveTab] = useState<Tab>('description');
   const { addToCart } = useCart();
+  const [added, flashAdded] = useAddedFlash();
+  const reduceMotion = Boolean(useReducedMotion());
 
   const product = products.find(p => p.id === id);
 
@@ -54,10 +62,14 @@ export default function ProductDetail() {
 
   const handleAddToCart = () => {
     addToCart(product, quantity);
+    // The toast is the one announcement; the button's "Added" is only a visual confirmation.
     toast.success(`${quantity} × ${product.name} added to cart`);
+    flashAdded();
   };
 
   const categoryName = categories.find(c => c.id === product.category)?.name ?? product.category;
+  // Social previews need an absolute URL; fall back to the shop's own image until the product has a photo.
+  const ogImage = product.image ? `${site.siteUrl}${product.image}` : `${site.siteUrl}${site.ogImage}`;
   const discount = product.originalPrice
     ? Math.round((1 - product.price / product.originalPrice) * 100)
     : 0;
@@ -73,7 +85,7 @@ export default function ProductDetail() {
         <meta name="description" content={product.description} />
         <meta property="og:title" content={`${product.name} by ${product.brand}`} />
         <meta property="og:description" content={product.description} />
-        <meta property="og:image" content={product.image} />
+        <meta property="og:image" content={ogImage} />
       </Helmet>
 
       <Navbar />
@@ -104,25 +116,14 @@ export default function ProductDetail() {
         <section className="section-padding">
           <div className="container-wide">
             <div className="grid md:grid-cols-2 gap-8 lg:gap-16">
-              {/* Image */}
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                className="relative"
-              >
+              {/* Image: on screen from the first paint, never faded in (it is the page's largest image). */}
+              <div className="relative">
                 <div className="aspect-square rounded-2xl overflow-hidden bg-muted shadow-lg">
-                  <img
-                    src={product.image.replace('w=400&h=400', 'w=800&h=800')}
-                    alt={product.name}
-                    width={800}
-                    height={800}
-                    fetchPriority="high"
-                    className="w-full h-full object-cover"
-                  />
+                  <ProductImage product={product} priority />
                 </div>
 
                 {/* Badges */}
-                <div className="absolute top-4 left-4 flex flex-col gap-2">
+                <div className="absolute top-4 left-4 flex flex-col items-start gap-2">
                   {product.isNew && (
                     <span className="px-3 py-1.5 bg-primary text-primary-foreground text-sm font-medium rounded-full">
                       New Arrival
@@ -139,22 +140,20 @@ export default function ProductDetail() {
                     </span>
                   )}
                 </div>
-              </motion.div>
+              </div>
 
-              {/* Details */}
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.1 }}
-              >
-                <Link
-                  to={`/shop?brand=${brandSlug(product.brand)}`}
-                  className="text-sm font-medium text-primary uppercase tracking-wider hover:underline"
-                >
-                  {product.brand}
-                </Link>
+              {/* Details. Only the brand and title fade in; the price, quantity and Add to Cart button are on screen at once. */}
+              <div>
+                <Reveal onMount delay={0.05}>
+                  <Link
+                    to={`/shop?brand=${brandSlug(product.brand)}`}
+                    className="text-sm font-medium text-primary uppercase tracking-wider hover:underline"
+                  >
+                    {product.brand}
+                  </Link>
 
-                <h1 className="heading-md mt-2 mb-6">{product.name}</h1>
+                  <h1 className="heading-md mt-2 mb-6">{product.name}</h1>
+                </Reveal>
 
                 {/* Price */}
                 <div className="flex items-baseline gap-3 mb-6">
@@ -162,9 +161,19 @@ export default function ProductDetail() {
                     {formatPrice(product.price)}
                   </span>
                   {product.originalPrice && (
-                    <span className="text-xl text-muted-foreground line-through">
+                    // The strike-through is a line that draws across the old price once (0.4 s); with
+                    // reduced motion it is simply there. A border, not a background, so it survives
+                    // forced-colours mode.
+                    <span className="relative text-xl text-muted-foreground">
                       <span className="sr-only">Was </span>
                       {formatPrice(product.originalPrice)}
+                      <motion.span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute left-0 right-0 top-1/2 origin-left border-t border-current"
+                        initial={reduceMotion ? false : { scaleX: 0 }}
+                        animate={{ scaleX: 1 }}
+                        transition={{ duration: 0.4, delay: 0.35, ease: ease.out }}
+                      />
                     </span>
                   )}
                 </div>
@@ -197,9 +206,10 @@ export default function ProductDetail() {
                       </button>
                     </div>
 
-                    <Button variant="hero" size="xl" onClick={handleAddToCart} className="flex-1 sm:flex-none">
-                      <ShoppingBag className="w-5 h-5" aria-hidden="true" />
-                      Add to Cart
+                    <Button variant="hero" size="xl" onClick={handleAddToCart} className={`flex-1 sm:flex-none ${PRESS}`}>
+                      <AddedLabel added={added} icon={<ShoppingBag className="w-5 h-5" aria-hidden="true" />}>
+                        Add to Cart
+                      </AddedLabel>
                     </Button>
                   </div>
                 ) : (
@@ -209,16 +219,16 @@ export default function ProductDetail() {
                 {/* Trust Badges */}
                 <div className="grid grid-cols-3 gap-4 p-4 bg-leaf-light rounded-xl mb-8">
                   <div className="text-center">
-                    <Shield className="w-6 h-6 mx-auto mb-2 text-primary" aria-hidden="true" />
-                    <p className="text-xs font-medium">100% Authentic</p>
+                    <ShieldCheck className="w-6 h-6 mx-auto mb-2 text-primary" aria-hidden="true" />
+                    <p className="text-xs font-medium">100% genuine</p>
                   </div>
                   <div className="text-center">
                     <Truck className="w-6 h-6 mx-auto mb-2 text-primary" aria-hidden="true" />
-                    <p className="text-xs font-medium">Fast Delivery</p>
+                    <p className="text-xs font-medium">Free CBD delivery</p>
                   </div>
                   <div className="text-center">
-                    <RefreshCw className="w-6 h-6 mx-auto mb-2 text-primary" aria-hidden="true" />
-                    <p className="text-xs font-medium">Easy Returns</p>
+                    <MapPin className="w-6 h-6 mx-auto mb-2 text-primary" aria-hidden="true" />
+                    <p className="text-xs font-medium">Pickup Mtaani countrywide</p>
                   </div>
                 </div>
 
@@ -237,7 +247,7 @@ export default function ProductDetail() {
                     ))}
                   </div>
                 </div>
-              </motion.div>
+              </div>
             </div>
 
             {/* Tabs */}

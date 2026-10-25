@@ -5,6 +5,12 @@ export default {
   darkMode: ["class"],
   content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
   prefix: "",
+  // `hover:` styles apply only on devices that can really hover, so a tap on a phone no longer
+  // leaves a card or button stuck in its hover state. (Anything that must work on touch, such as
+  // the product card's Add to Cart button, is written with explicit [@media(hover:hover)] variants.)
+  future: {
+    hoverOnlyWhenSupported: true,
+  },
   theme: {
     container: {
       center: true,
@@ -74,6 +80,19 @@ export default {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+      },
+      // 120 ms is the press feedback time and 600 ms the product-image zoom (see src/lib/motion.ts). They are
+      // named values because an arbitrary duration-[120ms] is ambiguous with tailwindcss-animate and Tailwind
+      // then drops the class.
+      transitionDuration: {
+        120: "120ms",
+        600: "600ms",
+      },
+      // The motion easing family (same curves as ease in src/lib/motion.ts), for CSS-driven transitions.
+      transitionTimingFunction: {
+        "expo-out": "cubic-bezier(0.16, 1, 0.3, 1)",
+        soft: "cubic-bezier(0.22, 1, 0.36, 1)",
+        "in-out-cubic": "cubic-bezier(0.65, 0, 0.35, 1)",
       },
       keyframes: {
         "accordion-down": {

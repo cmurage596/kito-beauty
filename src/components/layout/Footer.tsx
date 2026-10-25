@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
-import { Mail, Phone, MapPin, MessageCircle } from 'lucide-react';
+import { Bell, Mail, Phone, MapPin, MessageCircle } from 'lucide-react';
+import { Logo } from '@/components/brand/Logo';
 import { Button } from '@/components/ui/button';
 import { site } from '@/config/site';
+import { heroSlides } from '@/config/heroSlides';
 import { whatsappUrl } from '@/lib/whatsapp';
 
 const footerLinks = {
@@ -31,22 +33,45 @@ const footerLinks = {
 const linkClass = "text-background/80 hover:text-background transition-colors text-sm";
 
 export function Footer() {
+  const [emailName, emailDomain] = site.email.split('@');
+
   return (
     <footer className="bg-foreground text-background">
       {/* WhatsApp CTA */}
       <div className="border-b border-background/10">
         <div className="container-wide py-12">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-6 text-center lg:text-left">
             <div>
-              <h2 className="font-display text-2xl font-semibold mb-2">Need help choosing?</h2>
-              <p className="text-background/80">Chat with us on WhatsApp for product advice, order updates and offers.</p>
+              <h2 className="font-display text-2xl font-semibold mb-2 text-balance">Skincare questions? Ask us on WhatsApp.</h2>
+              <p className="text-background/80">Product advice, order updates, offers and restock alerts.</p>
             </div>
-            <Button asChild className="bg-primary hover:bg-primary/90 text-primary-foreground">
-              <a href={whatsappUrl('Hello Kito Beauty, I have a question.')} target="_blank" rel="noopener noreferrer">
-                <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                Chat on WhatsApp
-              </a>
-            </Button>
+            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+              <Button
+                asChild
+                size="lg"
+                className="border border-background/30 bg-primary px-6 text-primary-foreground hover:bg-primary/90 focus-visible:ring-background focus-visible:ring-offset-foreground"
+              >
+                <a href={whatsappUrl('Hello Kito Beauty, I have a question.')} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                  Chat with us
+                </a>
+              </Button>
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="border-background/60 bg-transparent px-6 text-background hover:bg-background hover:text-foreground focus-visible:ring-background focus-visible:ring-offset-foreground"
+              >
+                <a
+                  href={whatsappUrl('Hello Kito Beauty, please add me to your offers and restock alerts list.')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Bell className="w-4 h-4" aria-hidden="true" />
+                  Get offers &amp; restock alerts
+                </a>
+              </Button>
+            </div>
           </div>
         </div>
       </div>
@@ -57,13 +82,7 @@ export function Footer() {
           {/* Brand */}
           <div className="col-span-2 md:col-span-3 lg:col-span-2">
             <Link to="/" className="flex items-center space-x-2 mb-4" aria-label={`${site.name}, home`}>
-              <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center" aria-hidden="true">
-                <span className="text-primary-foreground font-display font-bold text-lg">K</span>
-              </div>
-              <div aria-hidden="true">
-                <span className="font-display text-xl font-semibold">{site.shortName}</span>
-                <span className="block text-xs text-background/80 -mt-1">{site.tagline}</span>
-              </div>
+              <Logo variant="reversed" />
             </Link>
             <p className="text-background/80 max-w-xs">
               Your trusted destination for authentic skincare and cosmetics. Quality products, verified authenticity, delivered to you.
@@ -119,9 +138,13 @@ export function Footer() {
                 <Phone className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
                 <a href={`tel:${site.phoneE164}`} className={linkClass}>{site.phoneDisplay}</a>
               </li>
-              <li className="flex items-center space-x-2 text-sm">
-                <Mail className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
-                <a href={`mailto:${site.email}`} className={linkClass}>{site.email}</a>
+              <li className="flex items-start space-x-2 text-sm">
+                <Mail className="w-4 h-4 mt-0.5 flex-shrink-0" aria-hidden="true" />
+                {/* <wbr> lets a long address wrap before the @ instead of overflowing the narrow column */}
+                <a href={`mailto:${site.email}`} className={`${linkClass} min-w-0`}>
+                  {emailName}
+                  <wbr />@{emailDomain}
+                </a>
               </li>
             </ul>
           </div>
@@ -131,9 +154,27 @@ export function Footer() {
       {/* Bottom Bar */}
       <div className="border-t border-background/10">
         <div className="container-wide py-6 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-background/80">
-            © {new Date().getFullYear()} {site.name}. All rights reserved.
-          </p>
+          <div className="text-center md:text-left">
+            <p className="text-sm text-background/80">
+              © {new Date().getFullYear()} {site.name}. All rights reserved.
+            </p>
+            <p className="mt-1 text-xs text-background/80">
+              Photos:{' '}
+              {heroSlides.map((slide, i) => (
+                <span key={slide.id}>
+                  {i > 0 && ', '}
+                  <a
+                    href={slide.credit.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="-my-3 inline-block py-3 underline underline-offset-2 transition-colors hover:text-background"
+                  >
+                    {slide.credit.name} / {slide.credit.source}
+                  </a>
+                </span>
+              ))}
+            </p>
+          </div>
           <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-2 text-sm">
             <Link to="/policies#privacy" className={linkClass}>Privacy Policy</Link>
             <Link to="/policies#terms" className={linkClass}>Terms of Service</Link>

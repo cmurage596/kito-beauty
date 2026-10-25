@@ -7,6 +7,8 @@ const Toaster = ({ ...props }: ToasterProps) => {
   return (
     <Sonner
       theme="light"
+      // Top of the screen, so toasts never sit under the floating WhatsApp button (bottom-right).
+      position="top-center"
       className="toaster group"
       toastOptions={{
         classNames: {

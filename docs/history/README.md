@@ -22,4 +22,4 @@ The rolling summary below is the "folded" context: read it first. Each dated fil
 - `2026-10-21-full-review.md` / `.json` — the 286-agent review: every verified finding with file, severity and fix; the backend design panel's recommendation, costs and phased plan; the Phase 1 migration check.
 - `2026-10-24-name-brainstorm.md` — 30 candidate names screened; top 8 with domains and conflicts.
 - `2026-10-24-landing-research.md` — competitor patterns (Kenyan and global), free hero photo shortlist with licences, slogans, logo directions, home-page structure, honest conversion tactics.
-- More files are added as research comes in (e.g. the motion/taste study).
+- `2026-10-25-motion-taste-research.md` — what the owner's taste references are, licences (React Bits MIT + Commons Clause; MotionSites paid; Savee taste-only), taste profile, full motion spec with timings, and supervisor decisions.

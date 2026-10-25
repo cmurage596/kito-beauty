@@ -1,12 +1,14 @@
 import { Helmet } from 'react-helmet-async';
-import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Trash2, Plus, Minus, ShoppingBag, ArrowRight, MapPin, MessageCircle } from 'lucide-react';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { Button } from '@/components/ui/button';
+import { Reveal } from '@/components/motion/Reveal';
+import { ProductImage } from '@/components/products/ProductImage';
 import { useCart } from '@/context/CartContext';
 import { deliveryOptions, type DeliveryOptionId } from '@/data/products';
+import { PRESS } from '@/lib/motion';
 import { formatPrice } from '@/lib/money';
 import { openWhatsApp } from '@/lib/whatsapp';
 import { useState } from 'react';
@@ -59,7 +61,7 @@ export default function Cart() {
             <ShoppingBag className="w-16 h-16 mx-auto text-muted-foreground mb-4" aria-hidden="true" />
             <h1 className="heading-md mb-4">Your Cart is Empty</h1>
             <p className="text-muted-foreground mb-8">Looks like you haven't added any products yet.</p>
-            <Button asChild variant="hero" size="xl">
+            <Button asChild variant="hero" size="xl" className={PRESS}>
               <Link to="/shop">
                 Start Shopping
                 <ArrowRight className="w-5 h-5 ml-2" aria-hidden="true" />
@@ -83,35 +85,23 @@ export default function Cart() {
       <main id="main" className="min-h-screen bg-background">
         <section className="section-padding">
           <div className="container-wide">
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="heading-lg mb-8"
-            >
+            <Reveal as="h1" onMount className="heading-lg mb-8">
               Shopping Cart
-            </motion.h1>
+            </Reveal>
 
             <div className="grid lg:grid-cols-3 gap-8">
               {/* Cart Items */}
               <ul className="lg:col-span-2 space-y-4" aria-label="Items in your cart">
-                {items.map((item, index) => (
-                  <motion.li
+                {/* No entrance animation here: prices, quantities and the order button must be on screen at once. */}
+                {items.map((item) => (
+                  <li
                     key={item.product.id}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: Math.min(index, 5) * 0.05 }}
                     className="bg-card rounded-xl p-4 md:p-6 shadow-card flex gap-4"
                   >
                     <Link to={`/product/${item.product.id}`} className="flex-shrink-0" tabIndex={-1} aria-hidden="true">
-                      <img
-                        src={item.product.image}
-                        alt=""
-                        width={96}
-                        height={96}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-20 h-20 md:w-24 md:h-24 object-cover rounded-lg"
-                      />
+                      <div className="w-20 h-20 md:w-24 md:h-24 rounded-lg overflow-hidden">
+                        <ProductImage product={item.product} compact />
+                      </div>
                     </Link>
                     <div className="flex-1 min-w-0">
                       <Link to={`/product/${item.product.id}`}>
@@ -155,16 +145,12 @@ export default function Cart() {
                     >
                       <Trash2 className="w-5 h-5" aria-hidden="true" />
                     </button>
-                  </motion.li>
+                  </li>
                 ))}
               </ul>
 
               {/* Order Summary */}
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.2 }}
-              >
+              <div>
                 <div className="bg-card rounded-xl p-6 shadow-card sticky top-24">
                   <h2 className="font-display text-xl font-semibold mb-6">Order Summary</h2>
 
@@ -244,7 +230,7 @@ export default function Cart() {
                   <Button
                     variant="hero"
                     size="xl"
-                    className="w-full mt-6"
+                    className={`w-full mt-6 ${PRESS}`}
                     onClick={handleWhatsAppOrder}
                   >
                     <MessageCircle className="w-5 h-5" aria-hidden="true" />
@@ -258,7 +244,7 @@ export default function Cart() {
                     <Link to="/shop">Continue Shopping</Link>
                   </Button>
                 </div>
-              </motion.div>
+              </div>
             </div>
           </div>
         </section>

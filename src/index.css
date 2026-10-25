@@ -71,6 +71,13 @@
     scroll-behavior: smooth;
   }
 
+  /* Safety net: nothing may push the page sideways. `clip`, not `hidden`: hidden would turn the body
+     into a scroll container and break the sticky header. */
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   body {
     @apply bg-background text-foreground font-body antialiased;
   }
@@ -171,5 +178,212 @@
 
   .link-underline {
     @apply relative inline-block after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-0.5 after:bottom-0 after:left-0 after:bg-primary after:origin-bottom-right after:transition-transform after:duration-300 hover:after:scale-x-100 hover:after:origin-bottom-left;
+  }
+}
+
+/* ==========================================================================================
+   Motion (CSS side). Timings and easing match src/lib/motion.ts: ease-out-expo is
+   cubic-bezier(0.16, 1, 0.3, 1). Only transform and opacity are animated here. Everything below
+   is switched off under prefers-reduced-motion at the end of this block; JS decides the
+   low-power case by not applying the classes (see useLowPower).
+   ========================================================================================== */
+
+/* Hero photos: each one drifts from 106% to 100% while it is on screen (about 11 s). Keyframes are at the
+   top level so they are always emitted. */
+@keyframes hero-drift {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Hero haze: a soft gold glow behind the headline, fades in over 2 s. */
+@keyframes hero-haze {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Gold hairline under the hero's accent word draws from left to right. */
+@keyframes accent-line-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* One diagonal sheen across the primary call to action. */
+@keyframes sheen-sweep {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(120%);
+  }
+}
+
+/* Brand-name strip: the track holds two identical copies, so -50% is a seamless loop. */
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@layer components {
+  /* Hero slideshow (HeroSlideshow.tsx). Slides are stacked in the photo slot. Only the current slide and,
+     for 1.2 s after a change, the one it replaces are visible; the rest are visibility:hidden, so they
+     are not painted. The new slide fades in on top of the old one, which stays at full opacity until
+     the fade is done, so the page background never shows through mid-fade. */
+  .hero-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+  }
+  .hero-slide.is-previous {
+    opacity: 1;
+    visibility: visible;
+    z-index: 1;
+  }
+  .hero-slide.is-current {
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
+    transition: opacity 1.2s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  /* Low-power phones only get a quick fade (and no autoplay). */
+  .hero-show[data-calm='true'] .hero-slide.is-current {
+    transition-duration: 0.2s;
+  }
+  /* The slow zoom starts when a photo is on screen and loaded; until then it waits at 106%, so a slow
+     connection still sees the move when the picture appears. */
+  .hero-show[data-drift='true'] .hero-slide img[data-loaded='false'] {
+    transform: scale(1.06);
+  }
+  .hero-show[data-drift='true'] .hero-slide.is-current img[data-loaded='true'],
+  .hero-show[data-drift='true'] .hero-slide.is-previous img[data-loaded='true'] {
+    animation: hero-drift var(--hero-drift-time, 11.2s) linear backwards;
+  }
+  /* Held while the rotation is held (hover, focus, hidden tab, scrolled away, Pause). */
+  .hero-show[data-playing='false'] .hero-slide img {
+    animation-play-state: paused;
+  }
+
+  /* The accent word's gold hairline (FocusHeadline). A pseudo-element, so it is decoration only: it is
+     not in the text that is copied or read out. It draws 0.6 s long, starting at --accent-line-delay. */
+  .accent-line {
+    position: relative;
+  }
+  .accent-line::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.1em;
+    height: 2px;
+    background: hsl(var(--gold-dark));
+    transform-origin: left center;
+  }
+  .accent-line-draw::after {
+    animation: accent-line-draw 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--accent-line-delay, 0.9s) backwards;
+  }
+
+  .hero-haze {
+    background: radial-gradient(ellipse 85% 55% at 28% 78%, hsl(var(--gold) / 0.2), transparent 70%);
+    animation: hero-haze 2s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  @media (min-width: 1024px) {
+    .hero-haze {
+      background: radial-gradient(ellipse 42% 62% at 20% 50%, hsl(var(--gold) / 0.2), transparent 70%);
+    }
+  }
+
+  /* White-gold sheen, at most 20% opaque and drawn BEHIND the label (negative z-index inside an
+     isolated stacking context), so the button's text contrast is untouched. Sweeps once about 0.3 s
+     after the button appears (::before) and again each time a mouse hovers it (::after). */
+  .btn-sheen {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .btn-sheen::before,
+  .btn-sheen::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    transform: translateX(-120%);
+    background: linear-gradient(105deg, transparent 38%, hsl(42 90% 92% / 0.2) 50%, transparent 62%);
+  }
+  .btn-sheen::before {
+    animation: sheen-sweep 0.9s cubic-bezier(0.16, 1, 0.3, 1) 1.05s 1;
+  }
+  @media (hover: hover) {
+    .btn-sheen:hover::after {
+      animation: sheen-sweep 0.9s cubic-bezier(0.16, 1, 0.3, 1) 1;
+    }
+  }
+
+  /* Brand-name marquee. The strip itself is decorative (aria-hidden); the brand links below it
+     are the accessible version. ~44 s per loop = about 30-40 px/s. */
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee var(--marquee-duration, 44s) linear infinite;
+  }
+  .marquee-row[data-paused='true'] .marquee-track,
+  .marquee-row.is-offscreen .marquee-track,
+  .marquee-strip:active .marquee-track {
+    animation-play-state: paused;
+  }
+  @media (hover: hover) {
+    .marquee-strip:hover .marquee-track {
+      animation-play-state: paused;
+    }
+  }
+  /* Edge fades are overlays that match the section background, cheaper than masking a moving layer. */
+  .marquee-fade-start {
+    background: linear-gradient(to right, hsl(var(--leaf-light)), hsl(var(--leaf-light) / 0));
+  }
+  .marquee-fade-end {
+    background: linear-gradient(to left, hsl(var(--leaf-light)), hsl(var(--leaf-light) / 0));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  /* Reduced motion: a dot switches photos at once. */
+  .hero-slide.is-current,
+  .hero-show[data-calm] .hero-slide.is-current {
+    transition: none;
+  }
+  .hero-show .hero-slide img {
+    transform: none;
+    animation: none;
+  }
+  .accent-line-draw::after,
+  .hero-haze,
+  .btn-sheen::before,
+  .btn-sheen::after,
+  .btn-sheen:hover::after,
+  .marquee-track {
+    animation: none;
+  }
+  /* The strip is only decoration, so with reduced motion it is left out and the brand tiles remain. */
+  .marquee-row {
+    display: none;
   }
 }

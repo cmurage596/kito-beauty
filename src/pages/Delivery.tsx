@@ -1,8 +1,8 @@
 import { Helmet } from 'react-helmet-async';
-import { motion } from 'framer-motion';
 import { MapPin, Truck, CheckCircle } from 'lucide-react';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { Reveal } from '@/components/motion/Reveal';
 import { deliveryOptions } from '@/data/products';
 import { formatPrice } from '@/lib/money';
 
@@ -22,21 +22,12 @@ export default function Delivery() {
         {/* Hero */}
         <section className="bg-secondary py-16 md:py-24">
           <div className="container-wide text-center">
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="heading-xl"
-            >
+            <Reveal as="h1" onMount className="heading-xl">
               Delivery
-            </motion.h1>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="body-lg text-muted-foreground max-w-2xl mx-auto mt-4"
-            >
+            </Reveal>
+            <Reveal as="p" onMount delay={0.08} className="body-lg text-muted-foreground max-w-2xl mx-auto mt-4">
               Free delivery in Nairobi CBD, or collect from a Pickup Mtaani agent near you anywhere in Kenya
-            </motion.p>
+            </Reveal>
           </div>
         </section>
 
@@ -47,14 +38,7 @@ export default function Delivery() {
               {deliveryOptions.map((option, index) => {
                 const Icon = optionIcons[option.id];
                 return (
-                  <motion.div
-                    key={option.id}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                    className="bg-card rounded-xl p-6 shadow-card border"
-                  >
+                  <Reveal key={option.id} index={index} cols={2} className="bg-card rounded-xl p-6 shadow-card border">
                     <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
                       <Icon className="w-6 h-6 text-primary" aria-hidden="true" />
                     </div>
@@ -64,7 +48,7 @@ export default function Delivery() {
                       <CheckCircle className="w-4 h-4" aria-hidden="true" />
                       {option.fee === 0 ? 'Free' : option.fee ? formatPrice(option.fee) : 'Agent fee confirmed on WhatsApp'}
                     </p>
-                  </motion.div>
+                  </Reveal>
                 );
               })}
             </div>
@@ -92,14 +76,7 @@ export default function Delivery() {
                 { step: 3, title: "Order on WhatsApp", desc: "Tap \"Order on WhatsApp\". Your order is filled in for you; just send the message." },
                 { step: 4, title: "Confirm & receive", desc: "We confirm availability and payment with you, then deliver in the CBD or send it to your Pickup Mtaani agent." },
               ].map((item, index) => (
-                <motion.div
-                  key={item.step}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="flex gap-6 items-start"
-                >
+                <Reveal key={item.step} index={index} className="flex gap-6 items-start">
                   <div className="w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-display font-bold text-lg flex-shrink-0">
                     {item.step}
                   </div>
@@ -107,7 +84,7 @@ export default function Delivery() {
                     <h3 className="font-display font-semibold text-lg mb-2">{item.title}</h3>
                     <p className="text-muted-foreground">{item.desc}</p>
                   </div>
-                </motion.div>
+                </Reveal>
               ))}
             </div>
           </div>

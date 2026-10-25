@@ -1,10 +1,11 @@
 import { Helmet } from 'react-helmet-async';
-import { motion } from 'framer-motion';
 import { useState } from 'react';
 import { Mail, Phone, MapPin, Clock, MessageCircle } from 'lucide-react';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { Button } from '@/components/ui/button';
+import { Reveal } from '@/components/motion/Reveal';
+import { PRESS } from '@/lib/motion';
 import { toast } from 'sonner';
 import { site } from '@/config/site';
 import { openWhatsApp, whatsappUrl } from '@/lib/whatsapp';
@@ -46,21 +47,12 @@ export default function Contact() {
         {/* Hero */}
         <section className="bg-secondary py-16 md:py-24">
           <div className="container-wide text-center">
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="heading-xl"
-            >
+            <Reveal as="h1" onMount className="heading-xl">
               Contact Us
-            </motion.h1>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="body-lg text-muted-foreground max-w-2xl mx-auto mt-4"
-            >
+            </Reveal>
+            <Reveal as="p" onMount delay={0.08} className="body-lg text-muted-foreground max-w-2xl mx-auto mt-4">
               Have a question? We're here to help. Reach out and we'll respond within 24 hours.
-            </motion.p>
+            </Reveal>
           </div>
         </section>
 
@@ -68,11 +60,7 @@ export default function Contact() {
           <div className="container-wide">
             <div className="grid lg:grid-cols-3 gap-12">
               {/* Contact Info */}
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                className="space-y-8"
-              >
+              <Reveal className="space-y-8">
                 <div>
                   <h2 className="heading-md mb-6">Get in Touch</h2>
                   <p className="text-muted-foreground">
@@ -135,15 +123,10 @@ export default function Contact() {
                     </div>
                   </div>
                 </div>
-              </motion.div>
+              </Reveal>
 
               {/* Contact Form */}
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.1 }}
-                className="lg:col-span-2"
-              >
+              <Reveal delay={0.1} className="lg:col-span-2">
                 <div className="bg-card rounded-2xl p-8 shadow-lg">
                   <h2 className="heading-md mb-6">Send a Message</h2>
                   <form onSubmit={handleSubmit} className="space-y-6">
@@ -203,13 +186,13 @@ export default function Contact() {
                         placeholder="Tell us more about your inquiry..."
                       />
                     </div>
-                    <Button type="submit" variant="hero" size="xl" className="w-full sm:w-auto">
+                    <Button type="submit" variant="hero" size="xl" className={`w-full sm:w-auto ${PRESS}`}>
                       <MessageCircle className="w-5 h-5" aria-hidden="true" />
                       Send via WhatsApp
                     </Button>
                   </form>
                 </div>
-              </motion.div>
+              </Reveal>
             </div>
           </div>
         </section>

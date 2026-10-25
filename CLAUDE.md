@@ -39,7 +39,7 @@ The owner is legally cautious and the brand promise is "genuine". Follow these e
 - **Words:** never "whitening" or "lightening"; say "dark spots", "even tone".
 - **Brands:** brand names as plain text, not their logos.
 - **Accessibility (WCAG AA):** text contrast ≥ 4.5:1 (gold is decorative only — never gold text, never white text on gold), labels, keyboard access, ≥ 44px tap targets, respect reduced motion.
-- **Performance:** shoppers are on mid-range Android phones over mobile data. Keep bundles small, lazy-load images, animate only transform/opacity, no WebGL or heavy canvas effects.
+- **Performance:** shoppers are on mid-range Android phones over mobile data. Keep bundles small, lazy-load images, animate only transform/opacity, no WebGL or heavy canvas effects. One approved exception: the hero headline's "rack focus" blur (≤ 6 px, off under reduced motion and on low-power devices). Motion style and timings: `docs/archive/2026-10-25-motion-taste-research.md` and `src/lib/motion.ts`.
 - **Permission:** don't push to `main`, publish, or change accounts or settings without the owner's go-ahead. Redesigns go to a preview link first.
 
 ## Brand
